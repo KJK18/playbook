@@ -322,6 +322,16 @@ button,select,a,.chip,.card,.lib-card{touch-action:manipulation;-webkit-tap-high
 body{-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 header{flex-wrap:wrap;row-gap:8px}
 @media (max-width:1180px){.tagline{display:none}}
+/* Narrower than a wide desktop (iPad, smaller windows): logo and Account on the top line, the rest
+   on the second (coach, 4 Dec). The ::after is an invisible full-width break between the two lines. */
+@media (min-width:601px) and (max-width:1180px){
+  header{flex-wrap:wrap}
+  header .logo{order:0}
+  header #btnAccount,header .proto{order:1}
+  header #btnAccount{margin-left:auto}
+  header::after{content:"";order:2;flex-basis:100%;height:0}
+  header #btnWhiteboard,header .pick-wrap,header #btnTeam,header #btnBrowseTop{order:3}
+}
 @media (pointer:coarse){
   .btn{min-height:44px;padding:9px 14px;font-size:15px}
   .chip{min-height:38px;padding:6px 12px;font-size:14px}
