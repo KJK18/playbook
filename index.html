@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SetCall">
+<meta name="theme-color" content="#16233f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<title>SetCall</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>if(window.SETCALL_APP)document.documentElement.classList.add('in-app');try{var th=localStorage.getItem('setcall.theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;}catch(e){}</script>
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#f5f3ee;--panel:#ffffff;--ink:#1b2130;--muted:#667085;--line:#e3dfd6;
+  --accent:#1c5fe0;--accent-soft:#e8efff;--chip:#efece5;--warn:#b54708;
+  --screen:#7a5af8;--cut:#1c5fe0;--dribble:#e8590c;--pass:#0e9384;--catch:#0e9384;--shoot:#c4320a;--hold:#98a2b3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121419;--panel:#1b1e25;--ink:#e8eaf0;--muted:#98a2b3;--line:#2b303a;
+    --accent:#5b8cff;--accent-soft:#1d2945;--chip:#252a33;--warn:#fdb022;
+  }
+}
+:root[data-theme="dark"]{--bg:#121419;--panel:#1b1e25;--ink:#e8eaf0;--muted:#98a2b3;--line:#2b303a;--accent:#5b8cff;--accent-soft:#1d2945;--chip:#252a33;--warn:#fdb022;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,textarea,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo img{display:block;height:36px;width:auto}
+#btnTeam{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.toolbar .btn{padding:7px 10px}
+#btnDef[aria-pressed="false"]{text-decoration:line-through}
+.tagline{color:var(--muted);font-size:14px}
+.proto{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:18px;padding:18px 20px;max-width:1600px;margin:0 auto}
+@media (max-width:1100px){main{grid-template-columns:1fr;padding:12px 16px}}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+/* Options menu: the less-used view settings, so the court and step cards fit on an iPad screen. */
+.opts{position:relative}
+.opts>summary{list-style:none;cursor:pointer;user-select:none}
+.opts>summary::-webkit-details-marker{display:none}
+.opts[open]>summary{background:var(--chip)}
+.opts-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:300px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.opts-pop label.inline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opts-pop label.inline select{flex:1;max-width:230px}
+.opts-pop label[hidden]{display:none!important}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+label.inline{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+
+#views{display:grid;gap:10px;position:relative}
+/* Reads: options card over the court at a decision point */
+#btnDef[aria-pressed="false"]{opacity:.65}
+.pbtn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #3aa6d9}
+#pDef[aria-pressed="false"]{opacity:.6;text-decoration:line-through}
+.reads-card{grid-column:1/-1;position:relative;z-index:20;background:rgba(18,24,38,.94);color:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.reads-card .rk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8fd0ff}
+.reads-card h4{margin:2px 0 10px;font-size:17px}
+.reads-card .opts-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reads-card .ropt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:56px}
+.reads-card .ropt:hover,.reads-card .ropt.on{background:rgba(143,208,255,.22);border-color:#8fd0ff}
+.reads-card .ropt .cue{font-size:12.5px;color:#c9d6e8}
+.reads-card .ropt.rmain{width:100%;background:#3aa6d9;border-color:#3aa6d9;min-height:64px}
+.reads-card .ropt.rmain:hover{background:#4bb4e6}
+.reads-card .ropt.rmain .cue{color:#eaf6ff}
+.reads-card .ropt.rmain .ans{font-size:16px}
+.reads-card .ropt .ans{font-size:14.5px;font-weight:700}
+.reads-card .rgroup{font-size:12px;font-weight:700;color:#c9d6e8;margin:10px 0 6px}
+.reads-card .rgroup .mine{color:#8fd0ff;font-weight:600}
+.reads-card .lk{display:inline-block;min-width:22px;padding:1px 6px;border-radius:999px;background:#3aa6d9;color:#fff;font-size:11px;font-weight:800;text-align:center;margin-right:4px}
+.reads-card .look-rows{display:flex;flex-direction:column;gap:6px}
+.reads-card .look-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.reads-card .look-row select{flex:1;min-width:150px;background:#fff;color:#1b2438;border-radius:8px;padding:6px}
+.reads-card .look-row .btn{padding:4px 9px;min-height:32px;background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+.reads-card .look-row .shoots{font-size:13px;display:flex;align-items:center;gap:4px}
+.reads-card .rnote{font-size:13px;color:#c9d6e8;margin:8px 0 0}
+.reads-card .ractions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.reads-card .ractions .btn{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+.reads-card .ractions .btn.primary{background:#3aa6d9}
+body.presenting .reads-card{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 22px 18px}
+body.presenting .reads-card h4{font-size:22px;margin-bottom:14px}
+body.presenting .reads-card .rk{font-size:13px}
+body.presenting .reads-card .rgroup{font-size:14px}
+body.presenting .reads-card .opts-list{gap:10px}
+body.presenting .reads-card .ropt{padding:14px 16px;min-height:76px}
+body.presenting .reads-card .ropt .cue{font-size:14.5px}
+body.presenting .reads-card .ropt .ans{font-size:17.5px}
+body.presenting .reads-card .rnote{font-size:15px}
+body.presenting .reads-card .ractions .btn{font-size:16px;min-height:46px;padding:10px 18px}
+@media (max-width:560px){.reads-card .opts-list{grid-template-columns:1fr}}
+#views[data-view="both"]{grid-template-columns:1fr 1fr}
+#views[data-view="2d"] #wrap3d{display:none}
+#views[data-view="3d"] #wrap2d{display:none}
+@media (max-width:800px){#views[data-view="both"]{grid-template-columns:1fr}}
+.pane{border-radius:14px;overflow:hidden;background:#c99a62;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#court{display:block;width:100%;height:auto;aspect-ratio:1/1}
+#wrap3d{background:#1a1d24;position:relative}
+#view3d{width:100%;aspect-ratio:1/1;cursor:grab;position:relative}
+.v3d-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(15,18,24,.7);color:#fff;font-weight:700;font-size:15px;pointer-events:none}
+#views[data-view="3d"] #view3d{aspect-ratio:16/10}
+#view3d canvas{display:block;width:100%!important;height:100%!important}
+.v3d-missing{color:#ccc;padding:40px;text-align:center}
+.pane-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#adb5bd;pointer-events:none}
+
+.controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;min-width:96px;justify-content:center}
+.btn.on{background:#c4320a;border-color:#c4320a;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.scrub{flex:1;min-width:180px;position:relative}
+.scrub input{width:100%;accent-color:var(--accent)}
+#ticks{position:absolute;left:0;right:0;top:-2px;height:4px;pointer-events:none}
+#ticks span{position:absolute;width:2px;height:8px;background:var(--muted);opacity:.6;transform:translateX(-1px)}
+#clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:92px;text-align:right}
+.row2{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:3px 10px;cursor:pointer;font-size:13px}
+.chip b{color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] b{color:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend svg{vertical-align:middle;margin-right:4px}
+
+aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card-box h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+textarea{width:100%;min-height:118px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:14px;line-height:1.45}
+.compose-actions{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#aiHint{font-size:12px;color:var(--muted)}
+#composeStatus{font-size:13px;margin-top:8px;color:var(--muted)}
+#composeStatus .warn{color:var(--warn);margin:4px 0 0;padding-left:18px}
+.vocab{font-size:12px;color:var(--muted);margin-top:8px}
+.vocab code{background:var(--chip);border-radius:4px;padding:0 4px}
+
+.play-head select{width:100%;font-weight:700;font-size:16px}
+#playCat{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:99px}
+#playDesc{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+#stepKicker{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+#stepTitle{margin:2px 0 4px;font-size:20px;line-height:1.25}
+#stepNarr{margin:0;font-size:15px}
+#reads h4{margin:12px 0 4px;font-size:13px}
+#reads ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+
+#focusBar{display:flex;align-items:center;gap:8px;background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+#focusBar[hidden]{display:none}
+#focusBar .btn{margin-left:auto;padding:3px 10px;font-size:13px}
+.summary{margin:0 0 10px;font-size:14px}
+#assignments{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px;cursor:pointer;width:100%}
+.card:hover{border-color:var(--accent)}
+.badge{flex:none;width:30px;height:30px;border-radius:50%;background:#1c5fe0;color:#fff;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.card-body{display:flex;flex-direction:column;min-width:0}
+.who{font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.where{font-size:12px;color:var(--muted)}
+.note{font-size:14px;margin-top:2px}
+.tag{font-size:11px;font-weight:700;padding:0 7px;border-radius:99px;color:#fff;background:var(--hold)}
+.tag.screen{background:var(--screen)}.tag.cut{background:var(--cut)}.tag.dribble{background:var(--dribble)}
+.tag.pass,.tag.catch{background:var(--pass)}.tag.shoot{background:var(--shoot)}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.timeline button{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;cursor:pointer}
+.timeline li.on button{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.tl-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tl-title{font-weight:700;font-size:14px}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+#stepList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#stepList button{width:100%;text-align:left;display:flex;gap:8px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:8px;cursor:pointer}
+#stepList button:hover{background:var(--chip)}
+#stepList button.on{background:var(--accent-soft);font-weight:700}
+#stepList button.on .n{background:var(--accent);color:#fff}
+kbd{font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+.keys{font-size:12px;color:var(--muted)}
+
+.count{font-size:12px;background:var(--chip);border-radius:99px;padding:0 7px;color:var(--muted)}
+.ph-top{display:flex;gap:10px;align-items:flex-start}
+.ph-title{flex:1;min-width:0}
+#playName{margin:4px 0 2px;font-size:20px;line-height:1.2}
+#playAka,.aka{display:flex;flex-wrap:wrap;gap:4px}
+.aka span{font-size:12px;background:var(--chip);border-radius:6px;padding:0 6px;color:var(--muted)}
+#playMeta{font-size:13px;color:var(--muted);margin-top:6px}
+#playExtra details{margin-top:8px;font-size:14px}
+#playExtra summary{cursor:pointer;font-weight:600}
+#playExtra ul{margin:4px 0;padding-left:18px}
+#playExtra a{color:var(--accent);word-break:break-all}
+dialog#libDialog{width:min(920px,calc(100vw - 32px));max-height:min(86vh,900px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog#libDialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(10,12,16,.5)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+/* Dark look: the SetCall wordmark is navy, so give the logo a light chip to sit on. */
+:root[data-theme="dark"] .logo img{background:#f5f3ee;border-radius:8px;padding:2px 6px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo img{background:#f5f3ee;border-radius:8px;padding:2px 6px}}
+.lib-head{display:flex;gap:8px;padding:14px 14px 8px}
+.art-banner{position:relative;height:96px;flex:0 0 auto;background:#070c19 center/cover no-repeat;display:flex;align-items:flex-end;padding:0 18px 12px}
+.art-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,25,.92) 0%,rgba(7,12,25,.55) 45%,rgba(7,12,25,.1) 100%)}
+.art-banner span{position:relative;color:#fff;font:italic 800 26px/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.art-banner.lib{background-image:url(assets/art-library.jpg);background-position:center 40%}
+.art-banner.team{background-image:url(assets/art-team.jpg);background-position:center 35%}
+.v3d-cover{position:absolute;inset:0;background:#070c19 url(assets/art-3d.jpg) center/cover no-repeat;pointer-events:none}
+.v3d-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,12,25,.35),rgba(7,12,25,.8))}
+.v3d-cover .v3d-loading{z-index:1}
+
+#libSearch{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-size:15px}
+.lib-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.lib-types{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.lib-results{overflow:auto;padding:10px 14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.lib-card{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.lib-card:hover,.lib-card:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.lib-card h4{margin:0;font-size:15px}
+.lib-card .meta{font-size:12px;color:var(--muted)}
+.lib-card p{margin:2px 0 0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.type-pill{align-self:flex-start;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:99px}
+.lib-empty{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
+mark{background:#ffe066;color:inherit;border-radius:2px}
+.disclaimer{font-size:12px;color:var(--muted);margin:8px 0 0;font-style:italic}
+.def-badge{position:absolute;right:10px;top:10px;background:rgba(201,42,42,.92);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;pointer-events:none}
+.def-badge:empty{display:none}
+.def-pill{color:#c92a2a;font-weight:700}
+#views[data-court="full"]{grid-template-columns:1fr!important}
+#views[data-court="full"] #court{aspect-ratio:1080/560}
+#views[data-court="full"] #view3d{aspect-ratio:16/8}
+.badge.def{background:#c92a2a;font-size:11px}
+.card.def{cursor:default}
+#defNotes[hidden]{display:none}
+dialog#teamDialog{width:min(560px,calc(100vw - 32px));max-height:88vh;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#teamDialog[open]{display:flex;flex-direction:column}
+dialog#acctDialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.acct-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.acct-body p{margin:0;color:var(--muted,#667);font-size:14px;line-height:1.45}
+.acct-body input{font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.acct-body input.code{letter-spacing:.35em;text-align:center;font-size:22px}
+.acct-err{color:#d6336c;font-size:14px;min-height:1em}
+.acct-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#btnAccount .dot{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--accent,#2f6fe0);color:#fff;font-size:12px;font-weight:700;text-align:center;margin-right:6px}
+.team-body{overflow:auto;padding:4px 16px 16px}
+.team-body h4{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.team-body input:not([type=color]),.team-body select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+.team-body input[type=color]{height:34px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.team-switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.team-switch label{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;font-weight:600}
+.team-switch select{flex:1}
+#tLineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px}
+.lineup-col h5{margin:4px 0 8px;font-size:13px}
+.lineup-col .on-floor{font-weight:600;font-size:11px;color:var(--accent,#1c5fe0);margin-left:6px}
+.lineup-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lineup-row .pos{width:26px;font-size:12px;font-weight:700;color:var(--muted)}
+.lineup-row select{flex:1}
+.roster-row{display:flex;gap:6px;margin-bottom:6px}
+.roster-row input{flex:1}
+.roster-row input.num{flex:0 0 52px;text-align:center}
+@media(max-width:560px){.team-grid{grid-template-columns:1fr}}
+.jersey{font-size:12px;font-weight:700;color:var(--muted)}
+dialog#wbDialog{width:min(1280px,calc(100vw - 24px));height:min(860px,calc(100vh - 24px));max-width:none;max-height:none;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#wbDialog[open]{display:flex;flex-direction:column}
+.wb-head{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+#wbName{flex:1;font-size:17px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.wb-body{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);min-height:0}
+.wb-left{display:flex;flex-direction:column;padding:10px 14px;min-height:0}
+.wb-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#wbTools{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+#wbTools .chip{font-size:14px;padding:5px 12px}
+.wb-menu{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:14px;background:#1c2230;border:1px solid #3a4356;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.wb-menu-h{padding:6px 10px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#9aa4b8;text-transform:uppercase}
+.wb-menu button{appearance:none;border:0;background:transparent;color:#f1f4f9;text-align:left;font-size:17px;padding:12px 14px;min-height:48px;border-radius:10px;cursor:pointer}
+.wb-menu button:active,.wb-menu button:hover{background:#2c3549}
+.wb-menu button.danger{color:#ff8a8a}
+.wb-menu button.quiet{color:#9aa4b8;font-size:15px}
+.wb-menu .pm-sub{color:#9aa4b8;font-size:14px}
+.wb-menu.def{max-width:300px}.wb-menu.def .wb-menu-h{color:#ff9db5}
+.wb-menu .pm-job{margin:0 10px 6px;font-size:14px;line-height:1.4;color:#c9d1e0}
+.wb-hint{font-size:13px;color:var(--muted);margin:6px 0;min-height:18px}
+.wb-hint.warn{color:#c92a2a;font-weight:600}
+#wbCourt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex:1;min-height:0;width:100%;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);touch-action:none;background:#fbfbf8}
+.wb-right{border-left:1px solid var(--line);padding:12px 14px;overflow:auto}
+.wb-steps-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}.wb-steps-h .compose-actions{margin:0 0 0 auto}
+.wb-right h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wb-steps{display:flex;flex-direction:column;gap:4px}
+.wb-steps button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 8px;cursor:pointer}
+.wb-steps button.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.wb-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-top:12px}
+.wb-field input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg);font-size:14px;color:var(--ink)}
+.wb-notes{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.wb-note{display:flex;gap:8px;align-items:flex-start}
+.wb-note textarea{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:13px;resize:vertical}
+@media(max-width:900px){.wb-body{grid-template-columns:1fr}.wb-right{border-left:0;border-top:1px solid var(--line)}#wbCourt{min-height:420px}}
+.roster-row select.skin{flex:0 0 110px}
+.edit-toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#1b2438;color:#fff;font-size:13px;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.edit-toast[hidden]{display:none}
+@media (max-width:1000px){header .proto{display:none}}
+.pick-wrap{position:relative}
+.play-pick{font:inherit;font-weight:700;font-size:15px;max-width:280px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:50;width:min(420px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px}
+.pick-pop[hidden]{display:none}
+.pick-pop input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.pick-list{max-height:min(60vh,480px);overflow:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.pick-list h5{margin:10px 4px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pick-list button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 8px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+.pick-list button:hover,.pick-list button.on{background:var(--accent-soft)}
+.pick-list button small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.pick-list .empty{padding:10px 8px;color:var(--muted);font-size:14px}
+.edit-toast button{pointer-events:auto;margin-left:8px;font:inherit;font-weight:700;color:#1b2438;background:#fff;border:0;border-radius:99px;padding:5px 12px;cursor:pointer}
+.edit-toast.has-btn{pointer-events:auto}
+html,body{touch-action:manipulation}
+#court,#court *{touch-action:none}
+#court{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- Touch / iPad ---------- */
+button,select,a,.chip,.card,.lib-card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{flex-wrap:wrap;row-gap:8px}
+@media (max-width:1180px){.tagline{display:none}}
+@media (pointer:coarse){
+  .btn{min-height:44px;padding:9px 14px;font-size:15px}
+  .chip{min-height:38px;padding:6px 12px;font-size:14px}
+  select{min-height:44px;font-size:16px}
+  input,textarea,select{font-size:16px!important} /* stop Safari zooming into fields */
+  .seg button{min-height:40px;padding:8px 12px}
+  #stepList button{padding:10px 8px}
+  .scrub input{height:36px}
+  label.inline input[type=checkbox]{width:22px;height:22px}
+  .card{padding:12px}
+  #wbTools .chip{min-height:46px;font-size:16px;padding:8px 16px}
+  .wb-steps button{min-height:44px}
+}
+/* iPad landscape: court + panel side by side, slimmer panel */
+@media (min-width:1000px) and (max-width:1366px){main{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;padding:12px 14px}}
+/* iPad portrait: stack, court full width */
+@media (max-width:999px){main{grid-template-columns:1fr}#views[data-view="both"]{grid-template-columns:1fr}}
+/* Whiteboard: full screen on touch devices */
+@media (pointer:coarse),(max-width:1100px){
+  dialog#wbDialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;border:0}
+  dialog#libDialog,dialog#teamDialog{width:min(900px,100vw - 24px)}
+}
+@media (max-width:999px) and (orientation:portrait){.wb-body{grid-template-columns:1fr;grid-template-rows:minmax(0,3fr) minmax(0,1fr)}.wb-right{border-left:0;border-top:1px solid var(--line)}}
+/* Full court (press breaks) is tall: the court gets most of an upright screen, the steps a strip below. */
+@media (max-width:999px) and (orientation:portrait){dialog#wbDialog.full .wb-body{grid-template-rows:minmax(0,4fr) minmax(0,1fr)}}
+/* iPad upright: every step on screen at once, three across like the main screen (coach, 2 Dec);
+   the court takes what's left. */
+@media (max-width:999px) and (orientation:portrait){
+  .wb-body,dialog#wbDialog.full .wb-body{grid-template-rows:minmax(0,1fr) auto}
+  .wb-right{max-height:30vh;padding:10px 12px}
+  .wb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .wb-steps button{align-items:flex-start;min-height:44px}
+}
+/* Edit play on a tablet: the court as big as the screen allows (coach, 2 Dec) — the tips in two lines
+   (tap them to read the rest), the steps beside it on a wide screen. */
+@media (pointer:coarse){.wb-hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0;font-size:12px;cursor:pointer}.wb-hint.open{-webkit-line-clamp:unset}.wb-left{padding:8px 10px}}
+@media (pointer:coarse) and (orientation:landscape){.wb-body{grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)}}
+
+/* ---------- Show team (presentation) ---------- */
+body.presenting header, body.presenting aside, body.presenting .toolbar, body.presenting .controls, body.presenting .row2, body.presenting .legend{display:none!important}
+body.presenting{background:#0f1218;overflow:hidden}
+body.presenting main{display:block;padding:0;max-width:none;height:100vh;height:100dvh}
+body.presenting main > section{height:100%;display:flex;flex-direction:column}
+body.presenting #views{flex:1;min-height:0;gap:0;padding-bottom:var(--pbar,190px);display:flex!important;align-items:center;justify-content:center}
+body.presenting #views .pane{border-radius:0;box-shadow:none;height:100%;display:flex;align-items:center;justify-content:center;background:transparent}
+body.presenting #views[data-view="2d"] #wrap2d{flex:1}
+body.presenting #views[data-view="3d"] #wrap3d{flex:1}
+body.presenting #court{height:100%;width:auto;max-width:100%}
+body.presenting #view3d{width:100%;height:100%;aspect-ratio:auto!important}
+.present-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,18,24,.94);color:#fff;padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "controls" "chips";gap:10px;backdrop-filter:blur(8px)}
+.present-bar[hidden]{display:none}
+.present-text{grid-area:text;min-width:0}
+.p-kicker{font-size:13px;color:#9aa3b2;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.p-title{font-size:26px;font-weight:800;line-height:1.2}
+.p-note{font-size:19px;color:#dfe3ea;margin-top:4px;line-height:1.35}
+.p-controls{grid-area:controls;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pbtn{min-width:56px;height:54px;padding:0 14px;border-radius:14px;border:0;background:#2a3140;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.pbtn.big{min-width:76px;background:#38b6e0;color:#0f1218}
+#pExit{margin-left:auto}
+body.player-view #pExit{display:none}
+.p-chips{grid-area:chips;display:flex;gap:8px;flex-wrap:wrap}
+.p-chips button{border:0;border-radius:99px;padding:9px 16px;font-size:16px;font-weight:700;background:#2a3140;color:#fff;min-height:44px}
+.p-chips button[aria-pressed="true"]{background:#ffb703;color:#0f1218}
+@media (max-width:820px){.present-bar{grid-template-columns:1fr;grid-template-areas:"text" "controls" "chips"}.p-title{font-size:22px}.p-note{font-size:17px}}
+.wb-stale{margin:0 0 10px;padding:8px 10px;border-radius:8px;border:1.5px solid #f59f00;background:#fff7e6;font-size:13px;line-height:1.4;color:#5c3d00}.wb-stale-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.wb-stale-row span{flex:1 1 180px}
+.wb-tip{margin:12px 0 0;padding:8px 10px;border-radius:8px;background:var(--accent-soft);font-size:13px;line-height:1.45}
+.step-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;padding:10px 0 0}
+.step-strip button{display:flex;align-items:flex-start;gap:8px;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13.5px;line-height:1.3;text-align:left;color:var(--ink)}
+.step-strip button span.t{white-space:normal}
+.step-strip button.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.step-strip button.on .n{background:var(--accent);color:#fff}
+.step-strip button.done{opacity:.7}
+@media (pointer:coarse){.step-strip button{min-height:44px;font-size:14px}}
+body.presenting .step-strip{display:none}
+#btnUndoCourt:not([hidden]) + #btnEditHere { margin-left: 0 !important; }
+/* Whiteboard docked into the main screen (Edit play) */
+dialog#wbDialog.inline{position:fixed;inset:var(--hdr,70px) 0 0 0;margin:0;width:auto;height:auto;max-width:none;max-height:none;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;z-index:40}
+dialog#wbDialog.inline .wb-head{background:var(--bg)}
+  .kit-pick { display: flex; gap: 6px; }
+  .kit-pick input[type=color] { flex: 1; min-width: 0; height: 34px; padding: 2px; }
+  .send-dialog { max-width: 520px; width: calc(100vw - 32px); }
+  .send-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(127,127,127,.18); }
+  .tour-ring { position: fixed; z-index: 90; border: 3px solid #ffb703; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.35); pointer-events: none; transition: all .25s; }
+  .tour-card { position: fixed; z-index: 91; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); background: #1b2030; color: #fff; border-radius: 16px; padding: 16px 18px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  .tour-card h4 { margin: 4px 0 6px; font-size: 19px; }
+  .tour-card p { margin: 0 0 10px; line-height: 1.45; color: #d6dbe6; }
+  .tour-card .btn:not(.primary) { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); }
+  .tour-btns, .tour-defs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tour-defs { margin-bottom: 10px; display: grid !important; grid-template-columns: 1fr 1fr; }
+  .tour-def { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 8px 10px; }
+  .tour-def small { font-size: 12px; opacity: .75; font-weight: 400; line-height: 1.3; }
+  .tour-dots { display: flex; gap: 5px; } .tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); } .tour-dots i.on { background: #ffb703; }
+  .setup-dialog { width: min(620px, calc(100vw - 16px)); max-height: 92dvh; overflow-y: auto; padding: 20px 22px; border-radius: 18px; }
+  .setup-dialog h3 { margin: 8px 0 6px; font-size: 21px; }
+  .setup-dialog p { color: var(--muted); margin: 0 0 12px; }
+  .su-dots i { background: var(--line); } .su-dots i.on { background: var(--accent); }
+  .su-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .su-big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; }
+  .su-big span { font-size: 26px; } .su-big b { font-size: 16px; } .su-big small { color: var(--muted); }
+  .su-big:hover, .su-big:focus-visible { border-color: var(--accent); }
+  .su-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .su-pill { padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--panel); font-weight: 600; cursor: pointer; min-height: 44px; }
+  .su-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .su-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .su-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+  .su-form input:not([type=color]):not([type=file]), .su-form select, #suRoster { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+  .su-form small { font-weight: 400; color: var(--muted); }
+  .su-logo { display: flex; align-items: center; gap: 8px; } .su-logo img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: var(--chip); }
+  #suRoster { width: 100%; font: inherit; }
+  .su-where { margin: 0 0 8px; padding-left: 18px; line-height: 1.5; } .su-where li { margin-bottom: 6px; }
+  .su-foot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  @media (max-width: 600px) { .su-form { grid-template-columns: 1fr; } }
+  .sheet-dialog { width: min(900px, 96vw); max-height: 94dvh; }
+  .sheet-dialog { background: #fff; color: #111; }
+  .sheet-dialog .btn:not(.primary) { background: #f1f3f6; color: #111; border: 1px solid #c9ced8; }
+  #sheetKind { background: transparent; display: flex; gap: 4px; }
+  .sheet-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sheet-head h3 { margin: 0 8px 0 0; }
+  .sheet-scroll { max-height: 70dvh; overflow: auto; background: #e9ecf1; border-radius: 8px; padding: 10px; }
+  .sheet-scroll img { display: block; width: 100%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  #sheetKind button { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(127,127,127,.35); background: transparent; color: inherit; font: inherit; }
+  #sheetKind button[aria-pressed="true"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .send-row span { flex: 1; font-weight: 600; }
+  .book-box { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 4px 0 12px; background: var(--accent-soft); }
+  .book-box h4 { margin: 0 0 6px; font-size: 15px; }
+  .book-box .bb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+  .book-box label.bb-tog { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .book-box label.bb-tog input { width: 22px; height: 22px; }
+  .book-box input.bb-pin { width: 84px; font-size: 16px; padding: 7px 8px; letter-spacing: 3px; text-align: center; }
+  .book-view { position: fixed; inset: 0; z-index: 90; background: var(--bg); color: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .bv-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bv-head h2 { margin: 0; font-size: 20px; flex: 1; }
+  .bv-body { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; }
+  .bv-body h3 { font-size: 13px; text-transform: none; color: var(--muted); margin: 18px 0 6px; font-weight: 700; }
+  .bv-play { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 0 8px; min-height: 56px; cursor: pointer; }
+  .bv-play b { flex: 1; font-size: 17px; }
+  .bv-play span { color: var(--muted); font-size: 14px; }
+  .bv-msg { text-align: center; padding: 40px 8px; }
+  .bv-msg input { font-size: 22px; width: 130px; text-align: center; letter-spacing: 6px; padding: 10px; margin: 12px auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  body.book-mode > header, body.book-mode > main { visibility: hidden; }
+  body.book-mode.presenting > main { visibility: visible; }
+  .muted { opacity: .7; } .small { font-size: 12px; }
+  .p-ask { font-weight: 700; opacity: .8; margin-right: 4px; align-self: center; }
+/* ---------- iPhone (and any narrow phone screen): viewer first, editor second ----------
+   Court at the top, play controls right under it, steps as a sideways strip, one sideways row of
+   buttons. Drawing a new play and the AI box stay on the iPad / computer. */
+@media (max-width:600px){
+  header{flex-wrap:nowrap;gap:6px;padding:8px 10px}
+  header .logo img{height:32px;width:32px;object-fit:cover;object-position:left center}
+  header .tagline,header .proto,#btnWhiteboard,#btnTeam{display:none!important}
+  header .btn,header .play-pick{padding:7px 10px;font-size:14px;min-height:38px}
+  header .pick-wrap{flex:1;min-width:0}
+  header .play-pick{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+  .pick-pop{position:fixed!important;left:8px!important;right:8px!important;width:auto!important;top:56px!important;max-height:70dvh}
+  main{padding:8px 8px 24px!important;gap:10px!important;grid-template-columns:minmax(0,1fr)!important}
+  main > section,main > aside{min-width:0}
+  #views{width:100%}
+  main > section{display:flex;flex-direction:column}
+  .toolbar{order:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin:0 -8px 8px;padding:2px 8px 4px}
+  .toolbar::-webkit-scrollbar{display:none}
+  .toolbar > *{flex:0 0 auto}
+  .toolbar .btn,.toolbar .seg button,.toolbar summary.btn{padding:7px 10px;font-size:14px;min-height:38px}
+  #btnPresent{order:-2}
+  #viewTabs{order:-1}
+  #viewTabs [data-view="both"],#lineupSeg{display:none!important}
+  .opts-pop{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:60dvh;overflow-y:auto;z-index:80}
+  #views{order:1}
+  #views .pane{border-radius:10px}
+  .controls{order:2;margin-top:8px;gap:6px;flex-wrap:wrap}
+  .controls .btn{padding:8px 10px;min-height:42px}
+  .controls #btnPlay{flex:1}
+  .controls .scrub{order:5;flex:1 1 calc(100% - 96px);min-width:0}
+  .controls #speed{order:6}
+  .controls{row-gap:10px}
+  .controls #clock{display:none}
+  #stepStrip{order:3;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:8px 0 2px;scroll-snap-type:x proximity}
+  #stepStrip::-webkit-scrollbar{display:none}
+  #stepStrip > *{flex:0 0 auto;max-width:72vw;scroll-snap-align:start}
+  .row2{order:4;gap:8px 12px;font-size:14px}
+  .row2 label.inline{display:none}
+  .legend{display:none!important}
+  aside > .card-box:first-child{display:none}
+  .pane-hint{display:none}
+  dialog{max-width:calc(100vw - 16px)!important}
+  .sheet-head h3{display:none}
+  .tour-card{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .present-bar{padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;gap:8px!important}
+  .present-bar .p-title{font-size:18px!important}
+  .present-bar .p-note{font-size:15px!important}
+  .p-controls,.p-chips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .p-controls::-webkit-scrollbar,.p-chips::-webkit-scrollbar{display:none}
+  .p-controls > *,.p-chips > *{flex:0 0 auto}
+  .present-bar .pbtn{padding:8px 12px!important;min-height:40px!important;font-size:15px!important}
+  .p-chips button{padding:7px 12px!important;font-size:14px!important}
+  body.presenting #views,body.presenting #views .pane{align-items:flex-start!important}
+  body.presenting #views{padding-top:env(safe-area-inset-top)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="assets/logo.svg" alt="SetCall" height="46"></div>
+  <span class="tagline">Basketball plays, animated and explained player by player</span>
+  <button class="btn" id="btnWhiteboard" title="Draw a new play step by step">+ New play</button>
+  <div class="pick-wrap">
+    <button type="button" id="playPickBtn" class="play-pick" aria-haspopup="listbox" aria-expanded="false"><span id="playPickName">Choose a play</span> <span aria-hidden="true">▾</span></button>
+    <div id="pickPop" class="pick-pop" hidden>
+      <input id="pickSearch" type="search" placeholder="Search any play or coach — e.g. triangle, horns" autocomplete="off">
+      <div id="pickList" class="pick-list" role="listbox"></div>
+    </div>
+  </div>
+  <button class="btn" id="btnTeam" style="margin-left:auto" title="Team, roster and lineup"></button>
+  <button class="btn" id="btnBrowseTop">Play library <span id="libCount" class="count"></span></button>
+  <button class="btn" id="btnAccount" hidden>Sign in</button>
+  <span class="proto">Prototype</span>
+</header>
+
+<main>
+  <section>
+    <div class="toolbar">
+      <div class="seg" id="viewTabs" role="group" aria-label="View">
+        <button data-view="2d" aria-pressed="false">2D</button>
+        <button data-view="3d" aria-pressed="false">3D</button>
+        <button data-view="both" aria-pressed="true">Both</button>
+      </div>
+      <button class="btn" id="btnDef" aria-pressed="true" title="Show or hide the defenders">🛡 Defense</button>
+      <div class="seg" id="lineupSeg" role="group" aria-label="Which five is on the floor" title="Swap the five on the floor"></div>
+      <details class="opts" id="optsMenu">
+        <summary class="btn" title="Camera, court, players, defense, video">⚙ Options</summary>
+        <div class="opts-pop">
+          <button class="btn" id="btnSetup" type="button" title="Who you are, your teams, players, colours, logo">🧭 Set up SetCall</button>
+          <label class="inline">Look <select id="themeSelect"><option value="auto">Auto (follow device)</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+          <button class="btn" id="btnTour" type="button" title="The 60-second walkthrough again">👋 Take the tour</button>
+          <label class="inline" id="camWrap">Camera
+            <select id="camSelect">
+              <option value="coach">Coach (half court)</option>
+              <option value="broadcast">Broadcast (sideline)</option>
+              <option value="baseline">Baseline</option>
+              <option value="overhead">Overhead</option>
+              <option value="eyes">His eyes (first person: pick a player)</option>
+              <option value="shoulder">Over his shoulder (game view)</option>
+              <option value="follow">Chase (high, behind the player)</option>
+            </select>
+          </label>
+          <label class="inline" id="riderWrap">Ride with
+            <select id="riderSelect"><option value="">Whoever has the ball</option></select>
+          </label>
+          <label class="inline">Court
+            <select id="styleSelect">
+              <option value="hardwood">Hardwood</option>
+              <option value="whiteboard">Whiteboard</option>
+              <option value="chalkboard">Chalkboard</option>
+              <option value="clipboard">Clipboard</option>
+              <option value="team" id="teamFloorOpt">Team floor</option>
+            </select>
+          </label>
+          <label class="inline" id="lookWrap">Players
+            <select id="lookSelect">
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="boys">Boys</option>
+              <option value="girls">Girls</option>
+            </select>
+          </label>
+          <label class="inline">Defense
+            <select id="defSelect">
+              <option value="auto">Play's default</option>
+              <option value="man">Man-to-man (help, split line)</option>
+              <option value="pack-line">Man: pack line</option>
+              <option value="2-3">2-3 zone</option>
+              <option value="3-2">3-2 zone</option>
+              <option value="1-2-2">1-2-2 zone</option>
+              <option value="1-3-1">1-3-1 zone</option>
+              <option value="matchup">Match-up zone</option>
+              <option value="box-and-1">Box-and-1</option>
+              <option value="triangle-and-2">Triangle-and-2</option>
+              <option value="1-3-1-trap">1-3-1 half-court trap</option>
+              <option value="man-press">Full-court man press</option>
+              <option value="2-2-1-press">2-2-1 press</option>
+              <option value="1-2-1-1-press">1-2-1-1 diamond press</option>
+              <option value="2-1-2-press">2-1-2 press</option>
+            </select>
+          </label>
+          <label class="inline" id="forceWrap" hidden>Protect
+            <select id="forceSelect">
+              <option value="baseline">High side / centre (force baseline)</option>
+              <option value="middle">Baseline (force middle)</option>
+            </select>
+          </label>
+          <label class="inline" id="pnrWrap" hidden>Ball screens
+            <select id="pnrSelect">
+              <option value="show">Show and recover</option>
+              <option value="hedge">Hard hedge</option>
+              <option value="drop">Drop</option>
+            </select>
+          </label>
+          <button class="btn" id="btnRec" title="Records the play with captions and downloads a video">Export video</button>
+          <button class="btn" id="btnDefReset" title="Clear every defender spot placed by hand in this play">Reset defenders to automatic</button>
+        </div>
+      </details>
+      <button class="btn" id="btnUndoCourt" style="margin-left:auto" hidden title="Undo your last move on the court (⌘Z)">↶ Undo</button>
+      <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on">✏️ Edit play</button>
+      <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number.">📲 Send to players</button>
+      <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
+      <button class="btn primary" id="btnPresent" title="Full screen for showing the team at training">▶ Show team</button>
+    </div>
+
+    <div id="views" data-view="both">
+      <div class="pane" id="wrap2d" style="position:relative"><svg id="court" role="img" aria-label="Half court diagram"></svg><div class="def-badge" id="defBadge"></div><div class="edit-toast" id="editToast" hidden></div></div>
+      <div class="pane" id="wrap3d"><div id="view3d"></div><div class="pane-hint">Drag the floor to orbit · drag a player or defender to move him · scroll to zoom</div></div>
+      <div class="reads-card" id="readsCard" hidden role="dialog" aria-label="Reads"></div>
+    </div>
+
+    <div id="stepStrip" class="step-strip" role="list" aria-label="Steps"></div>
+    <div class="controls">
+      <button class="btn" id="btnRestart" title="Restart"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
+      <button class="btn" id="btnPrev" title="Previous step (←)"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-8 7 8 7z" fill="currentColor"/></svg> Step</button>
+      <button class="btn primary" id="btnPlay"></button>
+      <button class="btn" id="btnNext" title="Next step (→)">Step <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l8 7-8 7z" fill="currentColor"/></svg></button>
+      <div class="scrub"><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline"><div id="ticks"></div></div>
+      <span id="clock"></span>
+      <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div class="row2">
+      <span class="keys">Learn a position:</span><div id="chips"></div>
+      <label class="inline"><input type="checkbox" id="chkDef" checked> Show defense</label>
+      <label class="inline"><input type="checkbox" id="chkPause"> Pause after each step</label>
+      <label class="inline" title="Stop each time a player comes off a screen or hand-off and show his options"><input type="checkbox" id="chkReads"> Stop at reads</label>
+    </div>
+    <div class="legend">
+      <span><svg width="34" height="10"><path d="M2 5H26" stroke="currentColor" stroke-width="2"/><path d="M26 1l7 4-7 4z" fill="currentColor"/></svg>Cut</span>
+      <span><svg width="34" height="10"><path d="M2 5l3-3 3 6 3-6 3 6 3-6 3 6 3-3H26" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M26 1l7 4-7 4z" fill="currentColor"/></svg>Dribble</span>
+      <span><svg width="34" height="12"><path d="M2 6H30M30 1v10" stroke="currentColor" stroke-width="2"/></svg>Screen</span>
+      <span><svg width="34" height="10"><path d="M2 5H26" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><path d="M26 1l7 4-7 4z" fill="currentColor"/></svg>Pass / shot</span>
+      <span class="keys">Drag a player or defender to move him (2D or 3D) · 2D: tap a line to bend it · <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> steps · <kbd>1</kbd>–<kbd>5</kbd> follow a player</span>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card-box">
+      <h3>Describe a play</h3>
+      <textarea id="composer" placeholder="Start: 1 at the top with the ball, 5 at the right block, 2 and 3 in the corners, 4 on the left wing&#10;5 sets a ball screen for 1&#10;1 uses the screen and drives to the right elbow, 5 rolls to the rim&#10;1 passes to 5 then 5 lays it up"></textarea>
+      <div class="compose-actions">
+        <button class="btn primary" id="btnDraw">Draw it up</button>
+        <button class="btn" id="btnExample">Example</button>
+        <label class="inline"><input type="checkbox" id="useAI" checked> AI coach</label>
+        <span id="aiHint"></span>
+      </div>
+      <div id="composeStatus"></div>
+      <div class="vocab">Spots: <code>top</code> <code>nail</code> <code>elbow</code> <code>block</code> <code>dunker spot</code> <code>short corner</code> <code>corner</code> <code>wing</code> <code>slot</code> <code>rim</code> — say left/right. One line per step, or use “then”.</div>
+    </div>
+
+    <div class="card-box play-head">
+      <div class="ph-top">
+        <div class="ph-title">
+          <span id="playCat"></span>
+          <h2 id="playName"></h2>
+          <div id="playAka"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn" id="btnBrowse" title="Search the play library (/)">Browse plays</button>
+          <button class="btn" id="btnEditWB" title="Draw on this play: screens, cuts, passes…">✏️ Edit play</button>
+          <button class="btn" id="btnRevert" hidden title="Throw away your saved edits and go back to the original version of this play">Use original</button>
+        </div>
+      </div>
+      <div id="playMeta"></div>
+      <p id="playDesc"></p>
+      <div id="playExtra"></div>
+    </div>
+
+    <div class="card-box">
+      <div id="stepKicker"></div>
+      <h2 id="stepTitle"></h2>
+      <p id="stepNarr"></p>
+      <div id="reads"></div>
+    </div>
+
+    <div class="card-box">
+      <h3>What each player does</h3>
+      <div id="focusBar" hidden><span>Following <b id="focusName"></b></span><button class="btn" id="clearFocus">Show everyone</button></div>
+      <div id="assignments"></div>
+    </div>
+
+    <div class="card-box" id="defNotes" hidden>
+      <h3>What each defender does</h3>
+      <div id="defNotesList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <div class="card-box" hidden>
+      <h3>Steps</h3>
+      <ol id="stepList"></ol>
+    </div>
+  </aside>
+</main>
+
+<div id="presentBar" class="present-bar" hidden>
+  <div class="present-text">
+    <div id="pKicker" class="p-kicker"></div>
+    <div id="pTitle" class="p-title"></div>
+    <div id="pNote" class="p-note"></div>
+  </div>
+  <div id="pChips" class="p-chips"></div>
+  <div class="p-controls">
+    <button class="pbtn" id="pBook" hidden>☰ Playbook</button>
+    <button class="pbtn" id="pPrev" aria-label="Previous step">◀︎</button>
+    <button class="pbtn big" id="pPlay" aria-label="Play">▶︎</button>
+    <button class="pbtn" id="pNext" aria-label="Next step">▶︎▶︎</button>
+    <button class="pbtn" id="pDef" aria-label="Show or hide the defenders" aria-pressed="true">Defense</button>
+    <button class="pbtn" id="pReads" aria-label="Stop at reads" aria-pressed="false" title="Stop at each read and show the options">Reads</button>
+    <button class="pbtn" id="pCam" aria-label="Change the 3D camera" title="Camera: coach view → over the shoulder → his eyes">Camera</button>
+    <button class="pbtn" id="pRide" aria-label="Who the camera rides with" title="Ride with: the ball, then each player">Ride: ball</button>
+    <button class="pbtn" id="pView" aria-label="Switch 2D / 3D">3D</button>
+    <button class="pbtn" id="pExit" aria-label="Exit">✕</button>
+  </div>
+</div>
+
+<dialog id="wbDialog" aria-label="Whiteboard">
+  <div class="wb-head">
+    <input id="wbName" placeholder="Play name, e.g. Our 2 — Horns" aria-label="Play name">
+    <button class="btn" id="wbNew" title="Start a new play from scratch" hidden>+ New play</button>
+    <button class="btn" id="wbFull" title="Draw on the whole court (press breaks)">Full court</button>
+    <button class="btn" id="wbDelete" hidden>Delete</button>
+    <button class="btn" id="wbClose">Close</button>
+    <button class="btn primary" id="wbSave">Save &amp; watch</button>
+  </div>
+  <div class="wb-body">
+    <div class="wb-left">
+      <div class="wb-toolbar"><div id="wbTools"></div><button class="btn" id="wbUndo" title="Undo last line">↶ Undo</button></div>
+      <div id="wbHint" class="wb-hint"></div>
+      <svg id="wbCourt" role="img" aria-label="Court editor" preserveAspectRatio="xMidYMin meet"></svg>
+    </div>
+    <div class="wb-right">
+      <div class="wb-steps-h"><h3>Steps</h3><div class="compose-actions"><button class="btn" id="wbAddStep">+ Add step</button><button class="btn" id="wbDelStep">Delete step</button></div></div>
+      <div id="wbSteps" class="wb-steps"></div>
+      <div id="wbStepEdit"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="acctDialog" aria-label="Your account">
+  <div class="lib-head"><h3 style="margin:0;flex:1" id="acctTitle">Sign in</h3><button class="btn" id="acctClose">Close</button></div>
+  <div class="acct-body" id="acctBody"></div>
+</dialog>
+
+<dialog id="sendDialog" aria-label="Send to players" class="send-dialog">
+  <h3>Send to players</h3>
+  <div id="bookBox" class="book-box"></div>
+  <p>Players open <b id="sendPlay"></b> on their phone in 2D or 3D. No login. The whole-team link shows everyone; Every link opens the whole play; a number link starts with that player highlighted (he can switch it off).</p>
+  <div id="sendList"></div>
+  <p class="muted small" id="sendFoot">No player or club names go in the links.</p>
+  <div class="compose-actions"><button class="btn primary" id="sendClose">Done</button></div>
+</dialog>
+
+<div id="bookView" class="book-view" hidden>
+  <header class="bv-head"><img src="assets/logo.svg" alt="SetCall" style="height:30px;width:auto"><h2>Team playbook</h2><button class="btn" id="bvRefresh" aria-label="Check for new plays">↻</button></header>
+  <div id="bvBody" class="bv-body"></div>
+</div>
+
+<dialog id="setupDialog" class="setup-dialog" aria-label="Set up SetCall"><div id="setupBody"></div></dialog>
+<div id="tourRing" class="tour-ring" hidden></div>
+<div id="tourCard" class="tour-card" role="dialog" aria-label="Quick tour" hidden></div>
+
+<dialog id="sheetDialog" aria-label="Play sheet" class="sheet-dialog">
+  <div class="sheet-head"><h3>Play sheet</h3><div id="sheetKind" class="seg"><button data-kind="full" aria-pressed="true">Full sheet</button><button data-kind="card" aria-pressed="false">Call card</button></div><span style="flex:1"></span><button class="btn primary" id="sheetShare">Share / Print</button><button class="btn" id="sheetClose">Done</button></div>
+  <p id="sheetBusy" class="muted">Drawing the sheet…</p>
+  <div class="sheet-scroll"><img id="sheetImg" alt="Play sheet"></div>
+  <p class="muted small">Numbers and positions only: no player or club names go on the sheet.</p>
+</dialog>
+
+<dialog id="teamDialog" aria-label="Team">
+  <div class="art-banner team" aria-hidden="true"><span>Your teams</span></div>
+  <div class="lib-head"><span style="flex:1"></span><button class="btn" id="teamClose">Done</button></div>
+  <div class="team-body">
+    <div class="team-switch">
+      <label>Team <select id="tTeamPick" aria-label="Which team"></select></label>
+      <button class="btn" id="tTeamNew">+ New team</button>
+      <button class="btn" id="tTeamDel">Delete team</button>
+    </div>
+    <div class="team-grid">
+      <label>Team name <input id="tName"></label>
+      <label>Age group <input id="tGroup" placeholder="e.g. U16 Boys"></label>
+      <label>My role <select id="tRole"><option>Head coach</option><option>Assistant coach</option></select></label>
+      <label>3D players <select id="tLook"><option value="men">Men</option><option value="women">Women</option><option value="boys">Boys</option><option value="girls">Girls</option></select></label>
+      <label>Our colours <span class="kit-pick"><input type="color" id="tPrimary" aria-label="Our main colour" title="Main colour"><input type="color" id="tSecondary" aria-label="Our trim colour" title="Trim colour"></span><small>main · trim</small></label>
+      <label>Opposition colours <span class="kit-pick"><input type="color" id="tOppPrimary" aria-label="Opposition main colour" title="Main colour"><input type="color" id="tOppSecondary" aria-label="Opposition trim colour" title="Trim colour"></span><small>main · trim</small></label>
+      <label>Default defence <select id="tDef"><option value="auto">Each play's own</option><option value="man">Man-to-man</option><option value="pack-line">Pack line</option><option value="2-3">2-3 zone</option><option value="3-2">3-2 zone</option><option value="1-2-2">1-2-2 zone</option><option value="1-3-1">1-3-1 zone</option><option value="matchup">Match-up zone</option><option value="box-and-1">Box-and-1</option><option value="triangle-and-2">Triangle-and-2</option><option value="man-press">Full-court man press</option><option value="2-2-1-press">2-2-1 press</option></select></label>
+      <label>Skin tone (whole team) <select id="tSkin"><option value="light">Light</option><option value="fair">Fair</option><option value="medium">Medium</option><option value="tan">Tan</option><option value="deep">Deep</option></select></label>
+    </div>
+    <h4>Lineups — who plays each spot</h4>
+    <div id="tLineup"></div>
+    <h4>Roster</h4>
+    <div id="tRoster"></div>
+    <div class="compose-actions"><button class="btn" id="tAdd">+ Add player</button><button class="btn" id="tReset">Reset</button></div>
+    <h4>Move your team to another device</h4>
+    <div class="compose-actions"><button class="btn" id="tCopy">Copy team code</button><button class="btn" id="tPaste">Paste team code</button><button class="btn primary" id="tPasteGo" hidden>Load</button></div>
+    <textarea id="tCode" rows="3" hidden aria-label="Team code" style="width:100%;margin-top:8px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+    <p class="vocab" id="tMsg">Your roster is saved in this browser only. Use a team code to copy it to your iPad.</p>
+  </div>
+</dialog>
+
+<dialog id="libDialog" aria-label="Play library">
+  <div class="art-banner lib" aria-hidden="true"><span>Play library</span></div>
+  <div class="lib-head">
+    <input id="libSearch" type="search" placeholder="Search plays, nicknames, coaches, teams… e.g. “Hammer”, “Coach K”, “stack”, “elevator”" autocomplete="off">
+    <button class="btn" id="libClose" aria-label="Close">Close</button>
+  </div>
+  <div class="lib-filters">
+    <div id="libTypes" class="lib-types"></div>
+    <select id="libLevel" aria-label="Level"><option value="">All levels</option><option>Youth</option><option>High school</option><option>College</option><option>Pro</option></select>
+  </div>
+  <div id="libResults" class="lib-results"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+  // Renamed from Huddle: carry anything saved under the old names across (once, never overwrites).
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('huddle.') === 0) { const n = 'setcall.' + k.slice(7); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)); }
+    }
+  } catch (e) {}
+</script>
+<script src="spots.js"></script>
+<script src="engine.js"></script>
+<script src="reads.js"></script>
+<script src="parser.js"></script>
+<script src="team.js"></script>
+<script src="plays.js"></script>
+<script src="library.js"></script>
+<script src="saved-plays.js"></script>
+<script src="court2d.js"></script>
+<script src="clips.js"></script>
+<script src="view3d.js"></script>
+<script src="whiteboard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
