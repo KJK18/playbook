@@ -210,6 +210,7 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .v3d-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,12,25,.35),rgba(7,12,25,.8))}
 .v3d-cover .v3d-loading{z-index:1}
 
+.lib-note{margin:8px 14px 12px;font-size:11.5px;line-height:1.4;color:var(--muted,#888);text-align:center}
 #libSearch{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-size:15px}
 .lib-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 14px 10px;border-bottom:1px solid var(--line)}
 .lib-types{display:flex;gap:6px;flex-wrap:wrap;flex:1}
@@ -535,7 +536,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   <div class="pick-wrap">
     <button type="button" id="playPickBtn" class="play-pick" aria-haspopup="listbox" aria-expanded="false"><span id="playPickName">Choose a play</span> <span aria-hidden="true">▾</span></button>
     <div id="pickPop" class="pick-pop" hidden>
-      <input id="pickSearch" type="search" placeholder="Search any play or coach — e.g. triangle, horns" autocomplete="off">
+      <input id="pickSearch" type="search" placeholder="Search any play, coach or team — e.g. triangle, Gonzaga, horns" autocomplete="off">
       <div id="pickList" class="pick-list" role="listbox"></div>
     </div>
   </div>
@@ -831,7 +832,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 <dialog id="libDialog" aria-label="Play library">
   <div class="art-banner lib" aria-hidden="true"><span>Play library</span></div>
   <div class="lib-head">
-    <input id="libSearch" type="search" placeholder="Search plays, nicknames… e.g. “Hammer”, “stack”, “elevator”" autocomplete="off">
+    <input id="libSearch" type="search" placeholder="Search plays, nicknames, coaches, teams… e.g. “Hammer”, “Coach K”, “stack”, “elevator”" autocomplete="off">
     <button class="btn" id="libClose" aria-label="Close">Close</button>
   </div>
   <div class="lib-filters">
@@ -839,6 +840,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
     <select id="libLevel" aria-label="Level"><option value="">All levels</option><option>Youth</option><option>High school</option><option>College</option><option>Pro</option></select>
   </div>
   <div id="libResults" class="lib-results"></div>
+  <p class="lib-note">Play names and history refer to the teams, coaches and players who made them famous. SetCall isn't affiliated with or endorsed by any team, league or player.</p>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
