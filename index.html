@@ -504,6 +504,23 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .setup-dialog h3 { margin: 8px 0 6px; font-size: 21px; }
   .setup-dialog p { color: var(--muted); margin: 0 0 12px; }
   .su-dots i { background: var(--line); } .su-dots i.on { background: var(--accent); }
+  .hello { position: relative; }
+  .hello h3 { font-size: 26px; margin: 4px 40px 6px 0; line-height: 1.2; letter-spacing: -.01em; }
+  .hello > p { font-size: 17px; margin-bottom: 18px; }
+  .hello-brand { background: linear-gradient(90deg, #f0642d, #7a5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hello-x { position: absolute; top: 0; right: -4px; width: 44px; height: 44px; border: 0; background: none; font-size: 20px; color: var(--muted); cursor: pointer; }
+  .hello-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .hello-list li { display: flex; gap: 16px; align-items: center; }
+  .hello-list b { display: block; font-size: 18px; } .hello-list small { display: block; font-size: 15.5px; color: var(--muted); margin-top: 2px; }
+  .hello-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; }
+  .hello-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hello-ic.blue { background: #e6f0ff; color: #1c6fe0; } .hello-ic.red { background: #ffe6ea; color: #e0314b; } .hello-ic.purple { background: #efe9ff; color: #6d4ce0; }
+  :root[data-theme="dark"] .hello-ic.blue { background: #1d2a45; color: #7aa7ff; } :root[data-theme="dark"] .hello-ic.red { background: #3a1f26; color: #ff8a9b; } :root[data-theme="dark"] .hello-ic.purple { background: #2a2245; color: #b39dff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hello-ic.blue { background: #1d2a45; color: #7aa7ff; } :root:not([data-theme="light"]) .hello-ic.red { background: #3a1f26; color: #ff8a9b; } :root:not([data-theme="light"]) .hello-ic.purple { background: #2a2245; color: #b39dff; } }
+  .hello-foot { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 26px 0 16px; }
+  .hello-skip { border: 0; background: none; font-size: 17px; color: var(--muted); padding: 12px 14px; cursor: pointer; }
+  .hello-go { border: 0; border-radius: 16px; padding: 15px 30px; font-size: 18px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #f0642d, #7a5cff); cursor: pointer; min-height: 52px; }
+  .hello .su-dots { justify-content: center; } .hello .su-dots i.on { width: 22px; border-radius: 99px; background: #6d4ce0; }
   .su-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .su-big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; }
   .su-big span { font-size: 26px; } .su-big .su-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); margin-bottom: 4px; } .su-big .su-ic svg { width: 34px; height: 34px; } .su-big b { font-size: 16px; } .su-big small { color: var(--muted); }
