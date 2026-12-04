@@ -520,6 +520,20 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .hello-foot { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 26px 0 16px; }
   .hello-skip { border: 0; background: none; font-size: 17px; color: var(--muted); padding: 12px 14px; cursor: pointer; }
   .hello-go { border: 0; border-radius: 16px; padding: 15px 30px; font-size: 18px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #f0642d, #7a5cff); cursor: pointer; min-height: 52px; }
+  .hello-input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 19px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); margin-bottom: 4px; }
+  .hello-input:focus { outline: none; border-color: #7a5cff; box-shadow: 0 0 0 3px rgba(122,92,255,.2); }
+  textarea.hello-input { font-size: 17px; line-height: 1.5; resize: vertical; }
+  .hello-sub { margin: 18px 0 8px !important; font-weight: 600; color: var(--ink) !important; }
+  .hello .su-pill { font-size: 16px; padding: 12px 20px; min-height: 48px; }
+  .hello .su-pill[aria-pressed="true"] { background: #6d4ce0; border-color: #6d4ce0; }
+  .hello .su-big { min-height: 120px; } .hello .su-big[aria-pressed="true"] { border-color: #6d4ce0; }
+  .hello-sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .hello-sw button { aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(0,0,0,.12); cursor: pointer; min-width: 44px; }
+  .hello-sw button[aria-pressed="true"] { outline: 3px solid #6d4ce0; outline-offset: 3px; }
+  @media (max-width: 420px) { .hello-sw { grid-template-columns: repeat(4, 1fr); } }
+  .hello-go, .hello-skip, .hello-back { white-space: nowrap; }
+  @media (max-width: 420px) { .hello-go { padding: 15px 22px; } .hello-foot { gap: 8px; } }
+  .hello-back { border: 0; background: none; font-size: 16px; color: var(--muted); padding: 12px 4px; cursor: pointer; }
   .hello .su-dots { justify-content: center; } .hello .su-dots i.on { width: 22px; border-radius: 99px; background: #6d4ce0; }
   .su-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .su-big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; }
