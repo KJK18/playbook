@@ -622,6 +622,90 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   body.presenting #views,body.presenting #views .pane{align-items:flex-start!important}
   body.presenting #views{padding-top:env(safe-area-inset-top)}
 }
+/* ---------- Phone app shell (≤600px, coach 4 Dec): slim top bar, bottom tab bar, "More" sheet,
+   compact playback bar, sheets that slide up. Elements marked .ph-only are made in app.js and never
+   show on iPad or desktop. ---------- */
+.ph-only{display:none!important}
+@media (max-width:600px){
+  html{touch-action:manipulation}
+  body{padding-top:0!important;overflow-x:clip;overscroll-behavior-y:none}
+  .ph-only{display:revert!important}
+  /* Top bar: app icon · play name · 2D/3D · Show team */
+  header{position:sticky;top:0;z-index:45;gap:8px!important;padding:calc(6px + env(safe-area-inset-top)) 12px 8px!important;background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(16px);backdrop-filter:saturate(1.8) blur(16px)}
+  header #btnBrowseTop,header #btnScout,header #btnAccount{display:none!important}
+  header .logo img{height:34px!important;width:34px!important}
+  header .play-pick{min-height:44px!important;border:0!important;background:var(--chip)!important;border-radius:12px!important;padding:0 12px!important;font-size:16px!important;font-weight:700}
+  header .ph-view{display:inline-flex!important;flex:0 0 auto}
+  header .ph-view button{min-height:38px;min-width:42px;padding:0 10px}
+  .ph-ibtn{flex:0 0 auto;width:44px;height:44px;display:grid!important;place-items:center;border:0;border-radius:12px;background:var(--chip);color:var(--ink);cursor:pointer;padding:0}
+  .ph-ibtn svg,.ph-tabs svg,.ph-row svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pick-pop{top:calc(var(--hdr,60px) + 4px)!important;max-height:calc(100dvh - var(--hdr,60px) - 96px - env(safe-area-inset-bottom))!important;overflow:auto}
+  /* The old button row is gone: its jobs live in the tab bar and the More sheet. Options stays as a sheet. */
+  .toolbar{height:0;margin:0!important;padding:0!important;overflow:visible!important}
+  .toolbar > *:not(#optsMenu),#optsMenu > summary{display:none!important}
+  .opts-pop{left:0!important;right:0!important;bottom:0!important;max-height:80dvh!important;border-radius:16px 16px 0 0!important;border:0!important;padding:8px 16px calc(16px + env(safe-area-inset-bottom))!important;box-shadow:0 0 0 100vmax rgba(10,12,16,.45)!important;gap:12px!important;animation:phUp .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+  .opts-pop .ph-sheet-head{display:flex!important;padding:0!important}
+  .opts-pop label.inline{font-size:15px;color:var(--ink)}
+  .opts-pop label.inline select{min-height:44px}
+  .opts-pop > .btn{min-height:44px;justify-content:center}
+  /* Court full width, then the playback bar: timeline on top, buttons under it. */
+  main{padding:8px 12px calc(84px + env(safe-area-inset-bottom))!important}
+  #views .pane{border-radius:12px}
+  .controls{display:grid!important;grid-template-columns:44px 44px minmax(0,1fr) 44px 66px;gap:8px!important;align-items:center;margin-top:6px!important}
+  .controls > *{order:0!important}
+  .controls .scrub{grid-column:1/-1;order:-1!important;min-width:0}
+  .controls #btnRestart,.controls #btnPrev,.controls #btnNext{font-size:0!important;width:44px;height:44px;min-height:44px!important;padding:0!important;justify-content:center;border-radius:12px}
+  .controls #btnRestart svg,.controls #btnPrev svg,.controls #btnNext svg{width:20px;height:20px}
+  .controls #btnPlay{min-height:44px!important;border-radius:12px;background:#FF8A1F;border-color:#FF8A1F;color:#1A0D00;font-size:16px;font-weight:700}
+  .controls #speed{min-height:44px;width:66px;padding:0 6px;border-radius:12px}
+  /* Steps: one sideways strip with momentum. Learn a position: one sideways row. */
+  #stepStrip{overscroll-behavior-x:contain;margin:0 -12px;padding:10px 12px 2px!important;scroll-padding:0 12px}
+  #stepStrip > *{min-height:48px}
+  .row2{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:4px -12px 0!important;padding:4px 12px!important;gap:8px!important}
+  .row2::-webkit-scrollbar{display:none}
+  .row2 > *{flex:0 0 auto}
+  .row2 .keys{font-size:13px;color:var(--muted);white-space:nowrap}
+  #chips{flex-wrap:nowrap!important;gap:8px}
+  #chips .chip{min-height:44px;white-space:nowrap;padding:0 14px;font-size:15px}
+  .play-head #btnBrowse,.play-head #btnEditWB{display:none!important}
+  main > section > .cues-box{order:5;margin:12px 0 0!important}
+  .tour-card{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+  /* Help lives in More, so the floating bubble never covers the court or buttons. */
+  #helpBtn{display:none!important}
+  #helpPanel{left:0!important;right:0!important;bottom:0!important;width:auto!important;height:min(78dvh,620px)!important;border-radius:16px 16px 0 0!important;padding-bottom:env(safe-area-inset-bottom);z-index:85!important;animation:phUp .3s cubic-bezier(.2,.8,.2,1)}
+  /* Bottom tab bar */
+  .ph-tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex!important;padding:4px max(6px,env(safe-area-inset-left)) env(safe-area-inset-bottom);background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(16px);backdrop-filter:saturate(1.8) blur(16px);border-top:1px solid var(--line)}
+  .ph-tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;letter-spacing:.01em;cursor:pointer;padding:4px 0}
+  .ph-tabs button[aria-current="page"]{color:var(--accent)}
+  .ph-tabs button:active{opacity:.6}
+  body.presenting .ph-tabs,body.book-mode .ph-tabs,body.player-view .ph-tabs,body:has(#wbDialog[open]) .ph-tabs,body:has(#optsMenu[open]) .ph-tabs{display:none!important}
+  body:has(#wbDialog[open]) main{padding-bottom:8px!important}
+  /* Sheets: slide up from the bottom, full width, rounded top. */
+  dialog#libDialog,dialog#teamDialog,dialog#acctDialog,dialog#sendDialog,dialog#practiceDialog,dialog#sheetDialog,dialog#phMore{position:fixed;inset:auto 0 0 0!important;margin:0!important;width:100%!important;max-width:100%!important;max-height:calc(100dvh - env(safe-area-inset-top) - 10px)!important;border:0!important;border-radius:16px 16px 0 0!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  dialog#libDialog,dialog#teamDialog,dialog#practiceDialog,dialog#sheetDialog{height:calc(100dvh - env(safe-area-inset-top) - 10px)}
+  dialog[open]:is(#libDialog,#teamDialog,#acctDialog,#sendDialog,#practiceDialog,#sheetDialog,#phMore,#scoutDialog){animation:phUp .32s cubic-bezier(.2,.8,.2,1)}
+  dialog .btn{min-height:44px}
+  .lib-head{gap:8px}
+  /* The More sheet */
+  #phMore{padding:6px 0 0!important;background:var(--panel);color:var(--ink)}
+  #phMore[open]{display:flex!important;flex-direction:column}
+  .ph-grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 6px}
+  .ph-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px 6px}
+  .ph-sheet-head h3{margin:0;font-size:20px}
+  .ph-sheet-head .btn{min-height:44px;border:0;background:none;color:var(--accent);font-size:16px;padding:0 4px}
+  .ph-list{overflow-y:auto;padding:0 12px 8px}
+  .ph-group{background:var(--bg);border-radius:14px;margin:0 0 12px;overflow:hidden}
+  .ph-row{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 14px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+  .ph-row + .ph-row{border-top:1px solid var(--line)}
+  .ph-row .ph-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:0 0 auto}
+  .ph-row .ph-ic svg{width:18px;height:18px}
+  .ph-row.def .ph-ic{background:#FDECEE;color:#D63346}
+  .ph-row span.lbl{flex:1;min-width:0}
+  .ph-row small{color:var(--muted);font-weight:500;font-size:14px}
+  .ph-row:active{background:var(--chip)}
+}
+@keyframes phUp{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){dialog[open],.opts-pop,#helpPanel{animation:none!important}}
 </style>
 </head>
 <body>
@@ -988,5 +1072,6 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 <script src="view3d.js"></script>
 <script src="whiteboard.js"></script>
 <script src="app.js"></script>
+<script src="cues.js" defer></script>
 </body>
 </html>
