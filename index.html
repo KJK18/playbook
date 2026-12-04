@@ -400,7 +400,10 @@ body.presenting .step-strip{display:none}
 dialog#wbDialog.inline{position:fixed;inset:var(--hdr,70px) 0 0 0;margin:0;width:auto;height:auto;max-width:none;max-height:none;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;z-index:40}
 dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .kit-pick { display: flex; gap: 6px; }
-  .kit-pick input[type=color] { flex: 1; min-width: 0; height: 34px; padding: 2px; }
+  .kit-pick input[type=color] { flex: 1; min-width: 0; height: 40px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .kit-pick input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  .kit-pick input[type=color]::-webkit-color-swatch { border: 1px solid rgba(127,127,127,.35); border-radius: 7px; }
+  .kit-pick input[type=color]::-moz-color-swatch { border: 1px solid rgba(127,127,127,.35); border-radius: 7px; }
   .send-dialog { max-width: 520px; width: calc(100vw - 32px); }
   .send-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(127,127,127,.18); }
   .tour-ring { position: fixed; z-index: 90; border: 3px solid #ffb703; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.35); pointer-events: none; transition: all .25s; }
@@ -432,7 +435,11 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   #suRoster { width: 100%; font: inherit; }
   .su-where { margin: 0 0 8px; padding-left: 18px; line-height: 1.5; } .su-where li { margin-bottom: 6px; }
   .su-foot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
-  @media (max-width: 600px) { .su-form { grid-template-columns: 1fr; } }
+  .su-form > *, .su-form label { min-width: 0; }
+  .su-form input:not([type=color]), .su-form select { width: 100%; max-width: 100%; font-size: 16px; }
+  .su-logo { flex-wrap: wrap; } .su-logo input[type=file] { flex: 1 1 160px; min-width: 0; max-width: 100%; font-size: 14px; }
+  .setup-dialog { overflow-x: hidden; }
+  @media (max-width: 600px) { .su-form { grid-template-columns: minmax(0, 1fr); } .setup-dialog { padding: 18px 16px; } }
   .sheet-dialog { width: min(900px, 96vw); max-height: 94dvh; }
   .sheet-dialog { background: #fff; color: #111; }
   .sheet-dialog .btn:not(.primary) { background: #f1f3f6; color: #111; border: 1px solid #c9ced8; }
@@ -824,7 +831,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 <dialog id="libDialog" aria-label="Play library">
   <div class="art-banner lib" aria-hidden="true"><span>Play library</span></div>
   <div class="lib-head">
-    <input id="libSearch" type="search" placeholder="Search plays, nicknames, coaches, teams… e.g. “Hammer”, “Coach K”, “stack”, “elevator”" autocomplete="off">
+    <input id="libSearch" type="search" placeholder="Search plays, nicknames… e.g. “Hammer”, “stack”, “elevator”" autocomplete="off">
     <button class="btn" id="libClose" aria-label="Close">Close</button>
   </div>
   <div class="lib-filters">
@@ -846,6 +853,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
     }
   } catch (e) {}
 </script>
+<script src="publicid.js"></script>
 <script src="spots.js"></script>
 <script src="engine.js"></script>
 <script src="reads.js"></script>
