@@ -242,6 +242,60 @@ dialog#acctDialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--lin
 .acct-body input.code{letter-spacing:.35em;text-align:center;font-size:22px}
 .acct-err{color:#d6336c;font-size:14px;min-height:1em}
 .acct-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+dialog#adminDialog{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#adminDialog .lib-head{gap:8px}
+.adm-tabs{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+.adm-tabs button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.adm-tabs button[aria-pressed="true"]{background:var(--accent,#2f6fe0);border-color:transparent;color:#fff}
+.adm-body{padding:14px 16px 18px}
+.adm-msg{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.adm-msg input.code{font:inherit;letter-spacing:.35em;text-align:center;font-size:22px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.adm-msg ol{margin:0;padding-left:20px}
+.adm-qr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.adm-qr img{width:180px;height:180px;background:#fff;border-radius:8px;padding:6px}
+.adm-qr code{font-size:12px;word-break:break-all;color:var(--muted,#667)}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.adm-stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.adm-stat b{font-size:28px;line-height:1.1}
+.adm-stat span{font-size:14px;font-weight:600}
+.adm-stat small{font-size:12px;color:var(--muted,#667)}
+.adm-note{font-size:12px;color:var(--muted,#667);margin:10px 0 0}
+.adm-scroll{overflow:auto;max-height:calc(100vh - 230px)}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:left;font-weight:600;color:var(--muted,#667);padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.adm-table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table tr.off td{opacity:.6}
+.adm-table select{font:inherit;font-size:13px;padding:3px 4px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.adm-acts{white-space:nowrap;text-align:right}
+.adm-acts .btn{padding:4px 9px;font-size:12px;margin-left:4px}
+.btn.danger{color:#d6336c;border-color:#f3b4c7}
+.adm-tag{font-size:11px;padding:1px 6px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.adm-tag.warn{color:#d6336c;border-color:#f3b4c7}
+.adm-badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:99px;background:#d6336c;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.adm-row{cursor:pointer}
+.adm-prev{color:var(--muted,#667);max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-thread-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.adm-thread{max-height:calc(100vh - 360px);min-height:160px;border:1px solid var(--line);border-radius:12px}
+#helpBtn{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+#helpBtn .help-dot{position:absolute;top:2px;right:4px;width:10px;height:10px;border-radius:50%;background:#d6336c}
+#helpBtn .help-dot[hidden]{display:none}
+#helpPanel{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));z-index:51;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+#helpPanel[hidden]{display:none}
+.help-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.help-head .btn{padding:4px 10px}
+.help-list{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.help-empty{color:var(--muted,#667);font-size:14px;line-height:1.45;margin:0}
+.help-msg{max-width:85%;display:flex;flex-direction:column;gap:2px}
+.help-msg div{padding:8px 11px;border-radius:14px;font-size:14px;line-height:1.4;background:var(--bg);border:1px solid var(--line);white-space:normal;word-wrap:break-word}
+.help-msg.me{align-self:flex-end}
+.help-msg.me div{background:var(--accent,#2f6fe0);color:#fff;border-color:transparent}
+.help-msg small{font-size:11px;color:var(--muted,#667);padding:0 4px}
+.help-msg.me small{text-align:right}
+.help-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}
+.help-form textarea{flex:1;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:none}
+.help-form[hidden]{display:none}
+body.presenting #helpBtn,body.presenting #helpPanel{display:none}
+@media (max-width:600px){#helpBtn{bottom:calc(10px + env(safe-area-inset-bottom));right:10px;padding:7px 11px;font-size:13px}}
 #btnAccount .dot{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--accent,#2f6fe0);color:#fff;font-size:12px;font-weight:700;text-align:center;margin-right:6px}
 .team-body{overflow:auto;padding:4px 16px 16px}
 .team-body h4{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -912,6 +966,8 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
     }
   } catch (e) {}
 </script>
+<script src="admin.js" defer></script>
+<script src="support.js" defer></script>
 <script src="publicid.js"></script>
 <script src="spots.js"></script>
 <script src="engine.js"></script>
