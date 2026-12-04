@@ -442,6 +442,26 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .setup-dialog { overflow-x: hidden; }
   @media (max-width: 600px) { .su-form { grid-template-columns: minmax(0, 1fr); } .setup-dialog { padding: 18px 16px; } }
   .sheet-dialog { width: min(900px, 96vw); max-height: 94dvh; }
+  .pr-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 10px; }
+  .pr-meta input { font: inherit; padding: 8px 10px; border: 1px solid #c9ced8; border-radius: 8px; background: #fff; color: #111; }
+  #prTitle { flex: 1 1 180px; font-weight: 700; font-size: 17px; }
+  .pr-total { font-weight: 800; color: #1c5fe0; }
+  .pr-list { max-height: 56dvh; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+  .pr-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 64px auto; gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid #e1e4ea; border-radius: 10px; background: #fafbfc; }
+  .pr-time { font-weight: 700; color: #667085; font-size: 14px; padding-top: 8px; font-variant-numeric: tabular-nums; }
+  .pr-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pr-main .pr-name { font-weight: 700; font-size: 15px; text-align: left; background: none; border: 0; padding: 6px 0 0; color: #111; cursor: pointer; }
+  .pr-main .pr-name.static { cursor: default; }
+  .pr-main .pr-kind { font-size: 12px; color: #667085; }
+  .pr-main input { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #d5d9e0; border-radius: 7px; background: #fff; color: #111; width: 100%; box-sizing: border-box; }
+  .pr-min { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #667085; }
+  .pr-min input { width: 46px; font: inherit; padding: 6px; border: 1px solid #d5d9e0; border-radius: 7px; text-align: center; }
+  .pr-btns { display: flex; gap: 2px; }
+  .pr-btns button { border: 0; background: #eef0f4; border-radius: 7px; width: 30px; height: 30px; cursor: pointer; color: #333; }
+  .pr-empty { padding: 26px 16px; text-align: center; color: #667085; line-height: 1.5; border: 1px dashed #c9ced8; border-radius: 10px; }
+  .pr-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .pr-add select { font: inherit; font-size: 14px; padding: 8px; border: 1px solid #c9ced8; border-radius: 8px; background: #fff; color: #111; max-width: 46%; }
+  @media (max-width: 600px) { .pr-row { grid-template-columns: 44px minmax(0, 1fr); } .pr-min, .pr-btns { grid-column: 2; } .pr-add select { max-width: 100%; flex: 1 1 100%; } }
   .sheet-dialog { background: #fff; color: #111; }
   .sheet-dialog .btn:not(.primary) { background: #f1f3f6; color: #111; border: 1px solid #c9ced8; }
   #sheetKind { background: transparent; display: flex; gap: 4px; }
@@ -646,6 +666,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
       <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on">✏️ Edit play</button>
       <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number.">📲 Send to players</button>
       <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
+      <button class="btn" id="btnPractice" title="Plan a practice: drills and plays, with minutes and a total">🗓 Practice</button>
       <button class="btn primary" id="btnPresent" title="Full screen for showing the team at training">▶ Show team</button>
     </div>
 
@@ -804,6 +825,19 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 <div id="tourRing" class="tour-ring" hidden></div>
 <div id="tourCard" class="tour-card" role="dialog" aria-label="Quick tour" hidden></div>
 
+<dialog id="practiceDialog" aria-label="Practice plan" class="sheet-dialog">
+  <div class="sheet-head"><h3>Practice plan</h3><span style="flex:1"></span><button class="btn" id="prBuild" title="Adds a warm-up, a breakdown drill and a walk-through for each play in your team playbook (or your own plays), then free throws and a scrimmage">Build from this week's plays</button><button class="btn primary" id="prShare">Share / Print</button><button class="btn" id="prClose">Done</button></div>
+  <div class="pr-meta"><input id="prTitle" placeholder="Practice" aria-label="Practice name"><label>Starts <input id="prStart" type="time" aria-label="Start time"></label><span id="prTotal" class="pr-total"></span></div>
+  <div id="prList" class="pr-list"></div>
+  <div class="pr-add">
+    <select id="prAddDrill" aria-label="Add a drill"></select>
+    <select id="prAddPlay" aria-label="Add a play"></select>
+    <button class="btn" id="prAddNote">+ Block</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="prClear">Clear</button>
+  </div>
+</dialog>
+
 <dialog id="sheetDialog" aria-label="Play sheet" class="sheet-dialog">
   <div class="sheet-head"><h3>Play sheet</h3><div id="sheetKind" class="seg"><button data-kind="full" aria-pressed="true">Full sheet</button><button data-kind="card" aria-pressed="false">Call card</button></div><span style="flex:1"></span><button class="btn primary" id="sheetShare">Share / Print</button><button class="btn" id="sheetClose">Done</button></div>
   <p id="sheetBusy" class="muted">Drawing the sheet…</p>
@@ -876,6 +910,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 <script src="team.js"></script>
 <script src="plays.js"></script>
 <script src="library.js"></script>
+<script src="drills.js"></script>
 <script src="saved-plays.js"></script>
 <script src="court2d.js"></script>
 <script src="clips.js"></script>
