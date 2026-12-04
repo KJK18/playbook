@@ -242,6 +242,11 @@ dialog#acctDialog{width:min(420px,calc(100vw - 32px));border:1px solid var(--lin
 .acct-body input.code{letter-spacing:.35em;text-align:center;font-size:22px}
 .acct-err{color:#d6336c;font-size:14px;min-height:1em}
 .acct-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.acct-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.acct-stats div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:1px}
+.acct-stats b{font-size:24px;line-height:1.1}
+.acct-stats span{font-size:13px;font-weight:600}
+.acct-stats small{font-size:11px;color:var(--muted,#667)}
 dialog#adminDialog{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #adminDialog .lib-head{gap:8px}
 .adm-tabs{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
