@@ -523,6 +523,11 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .p-controls > *,.p-chips > *{flex:0 0 auto}
   .present-bar .pbtn{padding:8px 12px!important;min-height:40px!important;font-size:15px!important}
   .p-chips button{padding:7px 12px!important;font-size:14px!important}
+  /* The ✕ would sit at the far end of the sideways-scrolling row, off-screen: pin it to the bar's top right as "Done". */
+  body.presenting #pExit{position:absolute;top:10px;right:10px;margin:0;z-index:60;min-width:0;font-size:0!important;padding:0 16px!important;height:40px;background:rgba(42,49,64,.92)}
+  body.presenting #pExit::after{content:"Done";font-size:16px}
+  body.presenting:not(.player-view) .present-text{padding-right:80px}
+  body.player-view #pExit{display:none}
   body.presenting #views,body.presenting #views .pane{align-items:flex-start!important}
   body.presenting #views{padding-top:env(safe-area-inset-top)}
 }
