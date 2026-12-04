@@ -686,6 +686,22 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   dialog[open]:is(#libDialog,#teamDialog,#acctDialog,#sendDialog,#practiceDialog,#sheetDialog,#phMore,#scoutDialog){animation:phUp .32s cubic-bezier(.2,.8,.2,1)}
   dialog .btn{min-height:44px}
   .lib-head{gap:8px}
+  .lib-filters{flex:0 0 auto;padding-top:2px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .lib-filters::-webkit-scrollbar{display:none}
+  .lib-types{flex-wrap:nowrap!important;flex:0 0 auto!important}
+  .lib-types > *,.lib-filters > select{flex:0 0 auto;white-space:nowrap;min-height:40px}
+  .art-banner{max-height:72px;overflow:hidden}
+  .team-switch label{flex:1 1 100%!important;min-width:0!important}
+  .team-switch select{min-width:0;width:100%}
+  .team-switch .btn{flex:1 1 0;justify-content:center}
+  #practiceDialog .sheet-head h3,#sheetDialog .sheet-head h3{display:block!important;order:0;flex:1 1 calc(100% - 90px);font-size:20px;margin:0!important}
+  #practiceDialog .sheet-head > span,#sheetDialog .sheet-head > span{display:none}
+  #prClose,#sheetClose{order:1;border:0!important;background:none!important;color:#1c5fe0!important;font-size:16px;padding:0 4px}
+  #prBuild,#prShare,#sheetShare,#sheetKind{order:2;flex:1 1 40%;justify-content:center}
+  #sheetKind button{flex:1;min-height:40px}
+  .pr-list{max-height:none!important;flex:1 1 auto}
+  #practiceDialog[open],#sheetDialog[open]{display:flex;flex-direction:column}
+  .sheet-scroll{max-height:none!important;flex:1 1 auto}
   /* The More sheet */
   #phMore{padding:6px 0 0!important;background:var(--panel);color:var(--ink)}
   #phMore[open]{display:flex!important;flex-direction:column}
