@@ -295,6 +295,7 @@ dialog#adminDialog{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 4
 .help-form textarea{flex:1;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:none}
 .help-form[hidden]{display:none}
 body.presenting #helpBtn,body.presenting #helpPanel{display:none}
+body:has(dialog[open]) #helpBtn,body:has(dialog[open]) #helpPanel,body:has(.wb-open) #helpBtn{display:none}
 @media (max-width:600px){#helpBtn{bottom:calc(10px + env(safe-area-inset-bottom));right:10px;padding:7px 11px;font-size:13px}}
 #btnAccount .dot{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--accent,#2f6fe0);color:#fff;font-size:12px;font-weight:700;text-align:center;margin-right:6px}
 .team-body{overflow:auto;padding:4px 16px 16px}
@@ -326,6 +327,7 @@ dialog#wbDialog[open]{display:flex;flex-direction:column}
 .wb-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #wbTools{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 #wbTools .chip{font-size:14px;padding:5px 12px}
+.wb-form-l{align-self:center;font-size:13px;font-weight:600;color:var(--muted,#667);margin-right:2px}
 .wb-menu{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:170px;padding:6px;border-radius:14px;background:#1c2230;border:1px solid #3a4356;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .wb-menu-h{padding:6px 10px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#9aa4b8;text-transform:uppercase}
 .wb-menu button{appearance:none;border:0;background:transparent;color:#f1f4f9;text-align:left;font-size:17px;padding:12px 14px;min-height:48px;border-radius:10px;cursor:pointer}
