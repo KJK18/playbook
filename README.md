@@ -1,3 +1,0 @@
-# Playbook
-
-Team playbook viewer.
