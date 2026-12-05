@@ -59,6 +59,7 @@ dialog .row .go{width:auto}
 .x{float:right;border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;width:40px;height:40px;margin:-8px -8px 0 0}
 .code{letter-spacing:.4em;font-size:24px;text-align:center}
 textarea.field{min-height:90px;resize:vertical}
+.invite{display:flex;flex-direction:column;gap:2px;background:#FFF3E6;border:1px solid #FFD2A8;border-radius:14px;padding:14px 18px;margin:0 0 18px}.invite b{font-size:17px}.invite span{color:var(--muted)}
 footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -125,14 +126,14 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   // ---------- Your plan ----------
   function mine() {
     const box = $('#mine'), p = plan.plan;
-    const invite = A.pendingRef && p === 'free' ? '<p class="ok">A coach invited you to SetCall. Sign in and start a plan, and you both get a month free.</p>' : '';
+    const invite = A.pendingRef && p === 'free' ? '<section class="invite"><b>🎁 A coach invited you to SetCall</b><span>Start a plan and you both get a month free.</span></section>' : '';
     if (!A.user || p === 'free') { box.innerHTML = invite + (note.mine ? `<p class="ok">${esc(note.mine)}</p>` : ''); return; }
     let h;
     if (p === 'member') h = `<h2>You're covered</h2><p class="note">Your ${esc(LEVEL[plan.level] ? LEVEL[plan.level].toLowerCase() : 'group')} plan${plan.group ? ` (${esc(plan.group)})` : ''} unlocks everything in SetCall for you.</p>`;
     else if (plan.admin) h = '<h2>Admin</h2><p class="note">Everything is unlocked.</p>';
     else {
       const name = p === 'coach' ? 'Coach plan' : `${LEVEL[p]} plan${plan.group ? ` · ${esc(plan.group)}` : ''}`;
-      const when = plan.status === 'bonus' ? `Free month until ${dateOf(plan.until)}, for inviting a coach.` : plan.status === 'trialing' ? `Free trial until ${dateOf(plan.until)}.` : plan.cancelAtEnd ? `Ends ${dateOf(plan.until)}.` : plan.until ? `Renews ${dateOf(plan.until)}.` : '';
+      const when = plan.status === 'bonus' ? `Free month until ${dateOf(plan.until)}, for inviting a coach.` : plan.freeMonth ? `Free month for inviting a coach. Renews ${dateOf(plan.until)}.` : plan.status === 'trialing' ? `Free trial until ${dateOf(plan.until)}.` : plan.cancelAtEnd ? `Ends ${dateOf(plan.until)}.` : plan.until ? `Renews ${dateOf(plan.until)}.` : '';
       h = `<h2>${name}</h2><p class="note">${when}${plan.status === 'past_due' ? ' <b class="err">Your last payment didn\'t go through: update your card in Manage plan.</b>' : ''}</p>`;
       if (plan.manage) h += `<div class="row"><button class="go quiet" data-act="manage">Manage plan</button></div>`;
       if (plan.size) {
