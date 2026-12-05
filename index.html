@@ -112,7 +112,7 @@ body.presenting .reads-card .ractions .btn{font-size:16px;min-height:46px;paddin
 #views[data-view="3d"] #view3d{aspect-ratio:16/10}
 #view3d canvas{display:block;width:100%!important;height:100%!important}
 .v3d-missing{color:#ccc;padding:40px;text-align:center}
-.pane-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#adb5bd;pointer-events:none}
+.pane-hint{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#fff;background:rgba(15,23,42,.62);padding:4px 10px;border-radius:999px;pointer-events:none}
 
 .controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600}
@@ -947,7 +947,7 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 
     <div id="views" data-view="both">
       <div class="pane" id="wrap2d" style="position:relative"><svg id="court" role="img" aria-label="Half court diagram"></svg><div class="def-badge" id="defBadge"></div><div class="edit-toast" id="editToast" hidden></div></div>
-      <div class="pane" id="wrap3d"><div id="view3d"></div><div class="pane-hint">Drag the floor to orbit · drag a player or defender to move him · scroll to zoom</div></div>
+      <div class="pane" id="wrap3d"><div id="view3d"></div><div class="pane-hint">Drag the floor to turn the camera · pinch or scroll to zoom · drag a player to move him</div></div>
       <div class="reads-card" id="readsCard" hidden role="dialog" aria-label="Reads"></div>
     </div>
 
