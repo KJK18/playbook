@@ -73,6 +73,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
     <h3>Do my players need to pay?</h3><p>No. Players open plays from your link on any phone. No app, no account, no cost.</p>
     <h3>How does the free trial work?</h3><p>The Coach plan is free for 14 days. Cancel before then and you pay nothing. We email a reminder before it ends.</p>
     <h3>Can I cancel?</h3><p>Any time, from "Manage plan" on this page. You keep your plan until the end of the time you've paid for.</p>
+    <h3>Can I get a free month?</h3><p>Yes. Share your invite link from Account in the SetCall app. When a coach you invite starts paying for a plan, you both get a month free.</p>
     <h3>What about a whole club or association?</h3><p>One plan covers every coach you add. A club plan is A$499 a year for up to 60 coaches. For an association, tell us roughly how many coaches and we'll set it up.</p>
     <h3>Prices</h3><p>In Australian dollars, including GST. Payments are handled securely by Stripe: SetCall never sees your card.</p>
   </div>
@@ -99,7 +100,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
 
   // ---------- Cards ----------
   function cards() {
-    const live = plan.plan !== 'free';
+    const live = plan.plan !== 'free' && plan.status !== 'bonus'; // a free month from an invite can still buy a plan
     const soon = on ? '' : '<p class="note"><b>Opens January 2027.</b></p>';
     const btn = (act, label, quiet) => `<button class="go${quiet ? ' quiet' : ''}" data-act="${act}"${(!on && act !== 'open' && !act.startsWith('talk')) || (live && act !== 'open' && !act.startsWith('talk')) ? ' disabled' : ''}>${label}</button>`;
     $('#cards').innerHTML = `
@@ -124,13 +125,14 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   // ---------- Your plan ----------
   function mine() {
     const box = $('#mine'), p = plan.plan;
-    if (!A.user || p === 'free') { box.innerHTML = note.mine ? `<p class="ok">${esc(note.mine)}</p>` : ''; return; }
+    const invite = A.pendingRef && p === 'free' ? '<p class="ok">A coach invited you to SetCall. Sign in and start a plan, and you both get a month free.</p>' : '';
+    if (!A.user || p === 'free') { box.innerHTML = invite + (note.mine ? `<p class="ok">${esc(note.mine)}</p>` : ''); return; }
     let h;
     if (p === 'member') h = `<h2>You're covered</h2><p class="note">Your ${esc(LEVEL[plan.level] ? LEVEL[plan.level].toLowerCase() : 'group')} plan${plan.group ? ` (${esc(plan.group)})` : ''} unlocks everything in SetCall for you.</p>`;
     else if (plan.admin) h = '<h2>Admin</h2><p class="note">Everything is unlocked.</p>';
     else {
       const name = p === 'coach' ? 'Coach plan' : `${LEVEL[p]} plan${plan.group ? ` · ${esc(plan.group)}` : ''}`;
-      const when = plan.status === 'trialing' ? `Free trial until ${dateOf(plan.until)}.` : plan.cancelAtEnd ? `Ends ${dateOf(plan.until)}.` : plan.until ? `Renews ${dateOf(plan.until)}.` : '';
+      const when = plan.status === 'bonus' ? `Free month until ${dateOf(plan.until)}, for inviting a coach.` : plan.status === 'trialing' ? `Free trial until ${dateOf(plan.until)}.` : plan.cancelAtEnd ? `Ends ${dateOf(plan.until)}.` : plan.until ? `Renews ${dateOf(plan.until)}.` : '';
       h = `<h2>${name}</h2><p class="note">${when}${plan.status === 'past_due' ? ' <b class="err">Your last payment didn\'t go through: update your card in Manage plan.</b>' : ''}</p>`;
       if (plan.manage) h += `<div class="row"><button class="go quiet" data-act="manage">Manage plan</button></div>`;
       if (plan.size) {
