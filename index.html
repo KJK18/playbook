@@ -500,6 +500,10 @@ body.presenting .pane-hint{display:none!important}
 .p-controls{grid-area:controls;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pbtn{min-width:56px;height:54px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
 .pbtn.big{min-width:76px;background:var(--accent);border-color:var(--accent);color:#fff}
+/* 2D | 3D: a two-part switch right beside Play, the view in use lit (coach, 5 Dec: 'more prominent') */
+#pView{display:inline-flex;align-items:stretch;gap:0;padding:4px!important;border:2px solid var(--accent);background:var(--panel)}
+#pView span{display:flex;align-items:center;padding:0 14px;border-radius:9px;color:var(--accent)}
+#pView span.on{background:var(--accent);color:#fff}
 #pExit{margin-left:auto}
 body.player-view #pExit{display:none}
 .p-chips{grid-area:chips;display:flex;gap:8px;flex-wrap:wrap}
@@ -1045,11 +1049,11 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
     <button class="pbtn" id="pPrev" aria-label="Previous step">◀︎</button>
     <button class="pbtn big" id="pPlay" aria-label="Play">▶︎</button>
     <button class="pbtn" id="pNext" aria-label="Next step">▶︎▶︎</button>
+    <button class="pbtn" id="pView" aria-label="Switch between 2D and 3D"><span>2D</span><span class="on">3D</span></button>
     <button class="pbtn" id="pDef" aria-label="Show or hide the defenders" aria-pressed="true">Defense</button>
     <button class="pbtn" id="pReads" aria-label="Stop at reads" aria-pressed="false" title="Stop at each read and show the options">Reads</button>
     <button class="pbtn" id="pCam" aria-label="Change the 3D camera" title="Camera: coach view → over the shoulder → his eyes">Camera</button>
     <button class="pbtn" id="pRide" aria-label="Who the camera rides with" title="Ride with: the ball, then each player">Ride: ball</button>
-    <button class="pbtn" id="pView" aria-label="Switch 2D / 3D">3D</button>
     <button class="pbtn" id="pExit" aria-label="Exit">✕</button>
   </div>
 </div>
