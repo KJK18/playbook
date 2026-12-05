@@ -227,6 +227,10 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .lib-card{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .lib-card:hover,.lib-card:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .lib-card h4{margin:0;font-size:15px}
+.lib-card{position:relative}
+.lib-mini{position:absolute;top:10px;right:10px;width:76px;height:auto;color:var(--ink);opacity:.85;pointer-events:none}
+.lib-mini.full{width:40px}
+.lib-card.has-mini>.type-pill,.lib-card.has-mini>h4,.lib-card.has-mini>.aka,.lib-card.has-mini>.meta{margin-right:84px}
 .lib-card .meta{font-size:12px;color:var(--muted)}
 .lib-card p{margin:2px 0 0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .type-pill{align-self:flex-start;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:99px}
