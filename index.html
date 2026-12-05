@@ -532,6 +532,14 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .hello-sw button[aria-pressed="true"] { outline: 3px solid var(--h-blue); outline-offset: 3px; }
   @media (max-width: 420px) { .hello-sw { grid-template-columns: repeat(4, 1fr); } }
   .hello-go, .hello-skip, .hello-back { white-space: nowrap; }
+  /* Home screen tip (player site, iPhone/iPad Safari only) */
+  .home-tip { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(420px, calc(100vw - 24px)); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px 18px; box-shadow: 0 12px 32px -10px rgba(15,26,51,.45); display: flex; gap: 14px; align-items: flex-start; }
+  .home-tip .ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: #FFF1E3; color: #B4490A; }
+  .home-tip .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .home-tip b { display: block; font-size: 17px; } .home-tip p { margin: 3px 0 10px; font-size: 15px; color: var(--muted); line-height: 1.4; }
+  .home-tip button { border: 0; border-radius: 12px; min-height: 44px; padding: 10px 22px; font-size: 16px; font-weight: 700; color: #1A0D00; background: #FF8A1F; cursor: pointer; }
+  :root[data-theme="dark"] .home-tip .ic { background: #3A2410; color: #FFA552; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home-tip .ic { background: #3A2410; color: #FFA552; } }
   @media (max-width: 420px) { .hello-go { padding: 15px 22px; } .hello-foot { gap: 8px; } }
   .hello-back { border: 0; background: none; font-size: 16px; color: var(--muted); padding: 12px 4px; cursor: pointer; }
   .hello .su-dots { justify-content: center; } .hello .su-dots i.on { width: 22px; border-radius: 99px; background: var(--h-orange); }
