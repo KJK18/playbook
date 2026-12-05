@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
     <h3>Do my players need to pay?</h3><p>No. Players open plays from your link on any phone. No app, no account, no cost.</p>
     <h3>How does the free trial work?</h3><p>The Coach plan is free for 14 days. Cancel before then and you pay nothing. We email a reminder before it ends.</p>
     <h3>Can I cancel?</h3><p>Any time, from "Manage plan" on this page. You keep your plan until the end of the time you've paid for.</p>
-    <h3>What about a whole club, association or state?</h3><p>One plan covers every coach you add. A club plan is A$499 a year for up to 60 coaches. For an association or a state body, tell us roughly how many coaches and we'll set it up.</p>
+    <h3>What about a whole club or association?</h3><p>One plan covers every coach you add. A club plan is A$499 a year for up to 60 coaches. For an association, tell us roughly how many coaches and we'll set it up.</p>
     <h3>Prices</h3><p>In Australian dollars, including GST. Payments are handled securely by Stripe: SetCall never sees your card.</p>
   </div>
   <footer>SetCall · <a href="https://setcallapp.com">setcallapp.com</a></footer>
@@ -92,7 +92,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dateOf = (d) => (d ? new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
-  const LEVEL = { club: 'Club', association: 'Association', state: 'State' };
+  const LEVEL = { club: 'Club', association: 'Association', state: 'Association' };
   let plan = { plan: 'free' }, members = [], coach = 'coach-year', note = { mine: '', cards: '' };
   let after = null; // what to do once signed in
   const dlg = $('#dlg');
@@ -101,7 +101,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   function cards() {
     const live = plan.plan !== 'free';
     const soon = on ? '' : '<p class="note"><b>Opens January 2027.</b></p>';
-    const btn = (act, label, quiet) => `<button class="go${quiet ? ' quiet' : ''}" data-act="${act}"${(!on && act !== 'open') || (live && act !== 'open' && act !== 'talk') ? ' disabled' : ''}>${label}</button>`;
+    const btn = (act, label, quiet) => `<button class="go${quiet ? ' quiet' : ''}" data-act="${act}"${(!on && act !== 'open' && !act.startsWith('talk')) || (live && act !== 'open' && !act.startsWith('talk')) ? ' disabled' : ''}>${label}</button>`;
     $('#cards').innerHTML = `
       <section class="card"><h2>Free</h2><div class="price">A$0</div>
         <ul><li>Every library play, in 2D and 3D</li><li>Send plays to your players</li><li>3 plays of your own</li></ul>
@@ -118,9 +118,6 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
       <section class="card"><h2>Association</h2><div class="price">Talk to us</div>
         <ul><li>Everything in Coach</li><li>Every coach in the association, up to 600</li><li>Paid by invoice</li></ul>
         ${btn('talk-association', 'Talk to us', true)}</section>
-      <section class="card"><h2>State</h2><div class="price">Talk to us</div>
-        <ul><li>Everything in Coach</li><li>Every coach in the state body, up to 6,000</li><li>Help bringing coaches on board</li></ul>
-        ${btn('talk-state', 'Talk to us', true)}</section>
       ${note.cards ? `<p class="err">${esc(note.cards)}</p>` : ''}`;
   }
 
@@ -171,7 +168,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   }
   function talk(level, err) {
     dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>${LEVEL[level]} plan</h3><p>Tell us a little and we'll reply by email within two working days.</p>
-      <input class="field" id="tName" placeholder="${level === 'state' ? 'State body' : 'Association'} name" autocomplete="organization" style="margin-bottom:10px">
+      <input class="field" id="tName" placeholder="Association name" autocomplete="organization" style="margin-bottom:10px">
       <input class="field" id="tCoaches" inputmode="numeric" placeholder="About how many coaches?" style="margin-bottom:10px">
       <textarea class="field" id="tMsg" placeholder="Anything else (optional)"></textarea>
       ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go" data-d="talk" data-level="${level}">Send</button></div>`;
