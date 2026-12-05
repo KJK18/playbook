@@ -1,1 +1,1 @@
-window.SETCALL_HOSTED=!0,window.TEAM_DEFAULT={name:"Our team",group:"",look:"boys",skin:"light",colors:{primary:"#3aa6d9",secondary:"#16233f"},roster:[],lineup:{1:"",2:"",3:"",4:"",5:""}};
+window.SETCALL_HOSTED=!0,window.TEAM_DEFAULT={name:"Our team",group:"",look:"boys",skin:"light",colors:{primary:"#2abbec",secondary:"#0d2949"},roster:[],lineup:{1:"",2:"",3:"",4:"",5:""}};
