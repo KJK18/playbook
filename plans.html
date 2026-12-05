@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SetCall plans</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+:root{--bg:#F4F6FA;--panel:#fff;--ink:#0F1A33;--muted:#56637D;--line:#D9DFEA;--chip:#EBEEF4;--orange:#FF8A1F;--on-orange:#1A0D00;--orange-ink:#B4490A;--orange-soft:#FFF1E3;--blue:#1C5FE0;--blue-soft:#E6EEFF;--red:#D63346;--red-soft:#FDECEE;--green:#0E7C6B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#070C19;--panel:#0F1A33;--ink:#EEF2FA;--muted:#9AA8C4;--line:#24324F;--chip:#18233F;--orange-ink:#FFA552;--orange-soft:#3A2410;--blue:#4F8CFF;--blue-soft:#1D2945;--red:#FF4D5E;--red-soft:#3A1620;--green:#2CC5A8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+header img{height:38px;display:block}
+@media (prefers-color-scheme:dark){header img{background:#f5f3ee;border-radius:8px;padding:2px 6px}}
+.who{font-size:14px;color:var(--muted);text-align:right}
+.who button{border:0;background:none;color:var(--blue);cursor:pointer;padding:6px 0 6px 8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:18px 0 8px;letter-spacing:-.02em}
+h1 span{color:var(--orange-ink)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.best{border:2px solid var(--orange);box-shadow:0 12px 30px -16px rgba(255,138,31,.6)}
+.card h2{margin:0;font-size:21px}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--orange-soft);color:var(--orange-ink)}
+.price{font-size:30px;font-weight:800;line-height:1.1}.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1}
+.card li{display:flex;gap:9px;font-size:15px}.card li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C5FE0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:var(--panel);border-radius:99px;padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill small{font-weight:500;opacity:.85}
+.go{border:0;border-radius:14px;padding:14px 20px;font-size:17px;font-weight:700;color:var(--on-orange);background:var(--orange);cursor:pointer;min-height:50px;width:100%}
+.go.quiet{background:var(--chip);color:var(--ink)}
+.go[disabled]{opacity:.55;cursor:default}
+.field{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.field:focus{outline:none;border-color:var(--blue)}
+.note{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--red);font-weight:600;font-size:15px;margin:0}
+.ok{color:var(--green);font-weight:600;font-size:15px;margin:0}
+.mine{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:22px}
+.mine h2{margin:0 0 4px;font-size:21px}
+.mine .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mine .row .go{width:auto}
+.members{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.members li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.members button{border:0;background:none;color:var(--red);cursor:pointer;padding:6px}
+.faq{margin:10px 0 40px}.faq h3{font-size:17px;margin:18px 0 4px}.faq p{margin:0;color:var(--muted)}
+dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,12,25,.5)}
+dialog h3{margin:0 0 6px;font-size:23px}
+dialog p{color:var(--muted);margin:0 0 14px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px}
+dialog .row .go{width:auto}
+.x{float:right;border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;width:40px;height:40px;margin:-8px -8px 0 0}
+.code{letter-spacing:.4em;font-size:24px;text-align:center}
+textarea.field{min-height:90px;resize:vertical}
+footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./"><img src="assets/logo.svg" alt="SetCall"></a><div class="who" id="who"></div></header>
+  <h1>Plans for every <span>bench</span></h1>
+  <p class="lead">Start free. Every library play is yours to watch and send. Pay when SetCall earns its place at training.</p>
+  <div id="mine"></div>
+  <div class="grid" id="cards"></div>
+  <div class="faq">
+    <h3>Do my players need to pay?</h3><p>No. Players open plays from your link on any phone. No app, no account, no cost.</p>
+    <h3>How does the free trial work?</h3><p>The Coach plan is free for 14 days. Cancel before then and you pay nothing. We email a reminder before it ends.</p>
+    <h3>Can I cancel?</h3><p>Any time, from "Manage plan" on this page. You keep your plan until the end of the time you've paid for.</p>
+    <h3>What about a whole club, association or state?</h3><p>One plan covers every coach you add. A club plan is A$499 a year for up to 60 coaches. For an association or a state body, tell us roughly how many coaches and we'll set it up.</p>
+    <h3>Prices</h3><p>In Australian dollars, including GST. Payments are handled securely by Stripe: SetCall never sees your card.</p>
+  </div>
+  <footer>SetCall · <a href="https://setcallapp.com">setcallapp.com</a></footer>
+</div>
+<dialog id="dlg"></dialog>
+
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script>window.SETCALL_CONFIG = Object.assign({}, window.SETCALL_CONFIG, { accounts: true });</script>
+<script src="account.js"></script>
+<script>
+(function () {
+  const A = window.Account, cfg = window.SETCALL_CONFIG || {};
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let on = !!cfg.billing; try { if (local && localStorage.getItem('setcall.dev.billing') === '1') on = true; } catch (e) {}
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dateOf = (d) => (d ? new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  const LEVEL = { club: 'Club', association: 'Association', state: 'State' };
+  let plan = { plan: 'free' }, members = [], coach = 'coach-year', note = { mine: '', cards: '' };
+  let after = null; // what to do once signed in
+  const dlg = $('#dlg');
+
+  // ---------- Cards ----------
+  function cards() {
+    const live = plan.plan !== 'free';
+    const soon = on ? '' : '<p class="note"><b>Opens January 2027.</b></p>';
+    const btn = (act, label, quiet) => `<button class="go${quiet ? ' quiet' : ''}" data-act="${act}"${(!on && act !== 'open') || (live && act !== 'open' && act !== 'talk') ? ' disabled' : ''}>${label}</button>`;
+    $('#cards').innerHTML = `
+      <section class="card"><h2>Free</h2><div class="price">A$0</div>
+        <ul><li>Every library play, in 2D and 3D</li><li>Send plays to your players</li><li>3 plays of your own</li></ul>
+        ${btn('open', 'Open SetCall', true)}</section>
+      <section class="card best"><span class="badge">Most coaches</span><h2>Coach</h2>
+        <div class="price">${coach === 'coach-year' ? 'A$79 <small>a year</small>' : 'A$9.99 <small>a month</small>'}</div>
+        <div class="pills"><button class="pill" data-coach="coach-month" aria-pressed="${coach === 'coach-month'}">Monthly</button><button class="pill" data-coach="coach-year" aria-pressed="${coach === 'coach-year'}">Yearly <small>save 34%</small></button></div>
+        <ul><li>Unlimited plays of your own</li><li>Scouting reports on every opponent</li><li>Play sheets and practice plans</li><li>All your teams, on every device</li></ul>
+        ${soon}${btn('coach', plan.hadTrial ? 'Choose Coach' : 'Start 14-day free trial')}</section>
+      <section class="card"><h2>Club</h2><div class="price">A$499 <small>a year</small></div>
+        <ul><li>Everything in Coach</li><li>For every coach in the club, up to 60</li><li>You add and remove coaches by email</li></ul>
+        <input class="field" id="clubName" placeholder="Club name" autocomplete="organization">
+        ${soon}${btn('club', 'Get the Club plan')}</section>
+      <section class="card"><h2>Association</h2><div class="price">Talk to us</div>
+        <ul><li>Everything in Coach</li><li>Every coach in the association, up to 600</li><li>Paid by invoice</li></ul>
+        ${btn('talk-association', 'Talk to us', true)}</section>
+      <section class="card"><h2>State</h2><div class="price">Talk to us</div>
+        <ul><li>Everything in Coach</li><li>Every coach in the state body, up to 6,000</li><li>Help bringing coaches on board</li></ul>
+        ${btn('talk-state', 'Talk to us', true)}</section>
+      ${note.cards ? `<p class="err">${esc(note.cards)}</p>` : ''}`;
+  }
+
+  // ---------- Your plan ----------
+  function mine() {
+    const box = $('#mine'), p = plan.plan;
+    if (!A.user || p === 'free') { box.innerHTML = note.mine ? `<p class="ok">${esc(note.mine)}</p>` : ''; return; }
+    let h;
+    if (p === 'member') h = `<h2>You're covered</h2><p class="note">Your ${esc(LEVEL[plan.level] ? LEVEL[plan.level].toLowerCase() : 'group')} plan${plan.group ? ` (${esc(plan.group)})` : ''} unlocks everything in SetCall for you.</p>`;
+    else if (plan.admin) h = '<h2>Admin</h2><p class="note">Everything is unlocked.</p>';
+    else {
+      const name = p === 'coach' ? 'Coach plan' : `${LEVEL[p]} plan${plan.group ? ` · ${esc(plan.group)}` : ''}`;
+      const when = plan.status === 'trialing' ? `Free trial until ${dateOf(plan.until)}.` : plan.cancelAtEnd ? `Ends ${dateOf(plan.until)}.` : plan.until ? `Renews ${dateOf(plan.until)}.` : '';
+      h = `<h2>${name}</h2><p class="note">${when}${plan.status === 'past_due' ? ' <b class="err">Your last payment didn\'t go through: update your card in Manage plan.</b>' : ''}</p>`;
+      if (plan.manage) h += `<div class="row"><button class="go quiet" data-act="manage">Manage plan</button></div>`;
+      if (plan.size) {
+        h += `<h2 style="margin-top:18px;font-size:18px">Coaches (${members.length} of ${plan.size})</h2>
+          <p class="note">Add each coach's email. They sign in to SetCall with that email and everything unlocks.</p>
+          <div class="row"><input class="field" id="addEmail" type="email" placeholder="coach@example.com" style="flex:1;min-width:200px"><button class="go" data-act="add" style="width:auto">Add coach</button></div>
+          <ul class="members">${members.map((m) => `<li><span>${esc(m.email)}</span><button data-remove="${esc(m.email)}">Remove</button></li>`).join('')}</ul>`;
+      }
+    }
+    box.innerHTML = `<section class="mine">${h}${note.mine ? `<p class="ok" style="margin-top:10px">${esc(note.mine)}</p>` : ''}</section>`;
+  }
+
+  function who() {
+    $('#who').innerHTML = A.user ? `${esc(A.user.email)}<button data-act="out">Sign out</button>` : '<button data-act="signin">Sign in</button>';
+  }
+  async function refresh() {
+    if (A.user) {
+      plan = (await A.myPlan().catch(() => null)) || { plan: 'free' };
+      members = plan.size ? ((await A.groupMembers()) || []) : [];
+    } else { plan = { plan: 'free' }; members = []; }
+    who(); mine(); cards();
+  }
+
+  // ---------- Sign in (6-digit code, same as the app) ----------
+  let email = '';
+  function signin(step, err) {
+    if (step === 'email') dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>Sign in</h3><p>We'll email you a 6-digit code. No password.</p>
+      <input class="field" id="dEmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(email)}">
+      ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go" data-d="send">Email me a code</button></div>`;
+    else dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>Check your email</h3><p>We sent a code to <b>${esc(email)}</b>. Check your junk folder too.</p>
+      <input class="field code" id="dCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••">
+      ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go quiet" data-d="back">Use another email</button><button class="go" data-d="verify">Sign in</button></div>`;
+    if (!dlg.open) dlg.showModal();
+    const f = dlg.querySelector('input'); if (f) f.focus();
+  }
+  function talk(level, err) {
+    dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>${LEVEL[level]} plan</h3><p>Tell us a little and we'll reply by email within two working days.</p>
+      <input class="field" id="tName" placeholder="${level === 'state' ? 'State body' : 'Association'} name" autocomplete="organization" style="margin-bottom:10px">
+      <input class="field" id="tCoaches" inputmode="numeric" placeholder="About how many coaches?" style="margin-bottom:10px">
+      <textarea class="field" id="tMsg" placeholder="Anything else (optional)"></textarea>
+      ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go" data-d="talk" data-level="${level}">Send</button></div>`;
+    if (!dlg.open) dlg.showModal();
+  }
+  async function act(a, el) {
+    note.cards = '';
+    if (a === 'open') { location.href = './'; return; }
+    if (a === 'signin') return signin('email');
+    if (a === 'out') { await A.signOut({ force: true }).catch(() => {}); return refresh(); }
+    const needs = { coach: 1, club: 1, manage: 1, add: 1, 'talk-association': 1, 'talk-state': 1 };
+    if (needs[a] && !A.user) { after = { a, group: ($('#clubName') || {}).value }; return signin('email'); }
+    try {
+      if (a === 'coach') { el.disabled = true; el.textContent = 'Opening…'; location.href = await A.startCheckout(coach); }
+      else if (a === 'club') {
+        const g = ((after && after.group) || ($('#clubName') || {}).value || '').trim();
+        if (!g) { note.cards = 'Type your club name first.'; cards(); $('#clubName').focus(); return; }
+        el.disabled = true; el.textContent = 'Opening…'; location.href = await A.startCheckout('club-year', g);
+      } else if (a === 'manage') { el.disabled = true; location.href = await A.managePlan(); }
+      else if (a === 'add') {
+        const e = $('#addEmail').value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(e)) { note.mine = ''; return; }
+        await A.addGroupMember(e); note.mine = `Added ${e}.`; await refresh();
+      } else if (a.startsWith('talk-')) talk(a.slice(5));
+    } catch (er) { note.cards = er.message; cards(); }
+  }
+
+  document.addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-coach]'); if (c) { coach = c.dataset.coach; return cards(); }
+    const r = e.target.closest('[data-remove]');
+    if (r) { await A.removeGroupMember(r.dataset.remove).catch(() => {}); note.mine = `Removed ${r.dataset.remove}.`; return refresh(); }
+    const b = e.target.closest('[data-act]'); if (b && !b.disabled) return act(b.dataset.act, b);
+    const d = e.target.closest('[data-d]'); if (!d) return;
+    const k = d.dataset.d;
+    if (k === 'close') { after = null; return dlg.close(); }
+    if (k === 'back') return signin('email');
+    if (k === 'send') {
+      email = $('#dEmail').value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) return signin('email', 'Type your email address.');
+      try { await A.sendCode(email); signin('code'); } catch (er) { signin('email', er.message); }
+    }
+    if (k === 'verify') {
+      try {
+        await A.verifyCode(email, $('#dCode').value); dlg.close(); await refresh();
+        if (after) { const x = after; after = null; if (x.group && $('#clubName')) $('#clubName').value = x.group; const btn = document.querySelector(`[data-act="${x.a}"]`); if (btn && !btn.disabled) act(x.a, btn); }
+      } catch (er) { signin('code', er.message); }
+    }
+    if (k === 'talk') {
+      const lv = d.dataset.level, name = $('#tName').value.trim(), n = $('#tCoaches').value.trim();
+      if (!name) return talk(lv, 'Type the name first.');
+      try {
+        await A.rpc('support_send', { p_body: `${LEVEL[lv]} plan enquiry\nName: ${name}\nCoaches: ${n || '?'}\n${$('#tMsg').value.trim()}`.trim() });
+        dlg.close(); note.mine = "Thanks. We've got your message and will reply by email."; mine();
+      } catch (er) { talk(lv, er.message); }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !dlg.open) return;
+    const t = e.target.id; if (t === 'dEmail') dlg.querySelector('[data-d="send"]').click(); if (t === 'dCode') dlg.querySelector('[data-d="verify"]').click();
+  });
+
+  // Back from Stripe.
+  const q = new URLSearchParams(location.search).get('plan');
+  if (q) history.replaceState(null, '', location.pathname);
+  if (q === 'ok') note.mine = "Thanks! Your plan is switching on. Open SetCall and sign in with the same email.";
+  if (q === 'cancel') note.cards = 'No problem: nothing was charged.';
+  cards(); who();
+  if (A.enabled) { A.onChange(() => refresh()); A.ready().then(refresh); setTimeout(() => { if (q === 'ok' && plan.plan === 'free') refresh(); }, 4000); }
+  else note.cards = '';
+})();
+</script>
+</body>
+</html>
