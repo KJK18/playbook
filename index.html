@@ -343,6 +343,12 @@ body:has(dialog[open]) #helpBtn,body:has(dialog[open]) #helpPanel,body:has(.wb-o
 .lineup-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .lineup-row .pos{width:26px;font-size:12px;font-weight:700;color:var(--muted)}
 .lineup-row select{flex:1;min-width:0;width:100%;text-overflow:ellipsis}.lineup-col{min-width:0}
+.past-teams{margin:4px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.past-teams h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.past-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.past-name{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.past-name small{font-weight:400;color:var(--muted);margin-left:8px}
+.past-del{color:#c92a2a}
 .roster-row{display:flex;gap:6px;margin-bottom:6px}
 .roster-row input{flex:1}
 .roster-row input.num{flex:0 0 52px;text-align:center}
@@ -1157,8 +1163,9 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
     <div class="team-switch">
       <label>Team <select id="tTeamPick" aria-label="Which team"></select></label>
       <button class="btn" id="tTeamNew">+ New team</button>
-      <button class="btn" id="tTeamDel">Delete team</button>
+      <button class="btn" id="tTeamDel" title="Takes it out of your list. Nothing is lost: bring it back from Past teams">Move to past teams</button>
     </div>
+    <div id="tPast" class="past-teams" hidden><h4>Past teams</h4><div id="tPastList"></div></div>
     <div class="team-grid">
       <label>Team name <input id="tName"></label>
       <label>Age group <input id="tGroup" placeholder="e.g. U16 Boys"></label>
