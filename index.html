@@ -858,6 +858,13 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 }
 @keyframes phUp{from{transform:translateY(100%)}to{transform:none}}
 @media (max-width:600px) and (prefers-reduced-motion:reduce){dialog[open],.opts-pop,#helpPanel{animation:none!important}}
+/* Show team: the close is a plain ✕ in the screen's top-right corner (coach, 6 Dec: 'move the x close
+   to the top right corner, just an x'), in every layout. */
+body.presenting #pExit{position:fixed!important;top:calc(4px + env(safe-area-inset-top))!important;right:max(6px,env(safe-area-inset-right))!important;margin:0!important;z-index:60;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:26px!important;font-weight:700;line-height:44px!important;color:#1b2330!important;text-shadow:0 0 4px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+body.presenting.p-rot #pExit{top:4px!important;right:max(6px,env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;font-size:26px!important;line-height:44px!important}
+body.presenting #pExit::after{content:none!important}
+body:not(.presenting) > #pExit{display:none!important}
+body.presenting:not(.player-view) .present-text{padding-right:0}
 </style>
 </head>
 <body>
