@@ -478,7 +478,9 @@ body.presenting .pane-hint{display:none!important}
   body.presenting #views,body.presenting #views .pane{align-items:stretch!important}
   body.presenting #views{padding-top:0!important}
   body.presenting .present-bar{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;grid-template-areas:"text controls" "chips chips"!important;gap:6px 12px!important;padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;align-items:center}
-  body.presenting .p-kicker,body.presenting .p-note{display:none!important}
+  body.presenting .p-note{display:none!important}
+  /* The play's name stays in view, top left over the court (coach, 6 Dec: 'needs to have play name seen'). */
+  body.presenting .p-kicker{position:fixed!important;top:calc(8px + env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:60;display:flex!important;align-items:center;height:38px;max-width:58%;padding:0 14px;border-radius:11px;background:var(--panel);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:38px}
   body.presenting .present-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   body.presenting .p-title{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.presenting .present-text{padding-right:0!important}
@@ -501,7 +503,8 @@ body.presenting.p-rot main{height:100vw!important}
   body.presenting.p-rot #views,body.presenting.p-rot #views .pane{align-items:stretch!important}
   body.presenting.p-rot #views{padding-top:0!important}
   body.presenting.p-rot .present-bar{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;grid-template-areas:"text controls" "chips chips"!important;gap:6px 12px!important;padding:6px max(12px,env(safe-area-inset-bottom)) calc(6px + 0px) max(12px,env(safe-area-inset-top))!important;align-items:center}
-  body.presenting.p-rot .p-kicker,body.presenting.p-rot .p-note{display:none!important}
+  body.presenting.p-rot .p-note{display:none!important}
+  body.presenting.p-rot .p-kicker{position:fixed!important;top:calc(8px + 0px);left:max(10px,env(safe-area-inset-top));z-index:60;display:flex!important;align-items:center;height:38px;max-width:58%;padding:0 14px;border-radius:11px;background:var(--panel);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:38px}
   body.presenting.p-rot .present-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   body.presenting.p-rot .p-title{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.presenting.p-rot .present-text{padding-right:0!important}
