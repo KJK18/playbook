@@ -223,6 +223,7 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 #libSearch{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-size:15px}
 .lib-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 14px 10px;border-bottom:1px solid var(--line)}
 .lib-types{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.lib-drillbar{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}.lib-drillbar[hidden]{display:none}.lib-drill-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7;align-self:center;min-width:38px}
 .lib-results{overflow:auto;padding:10px 14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .lib-card{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .lib-card:hover,.lib-card:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
@@ -997,6 +998,7 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on">✏️ Edit play</button>
       <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number.">📲 Send to players</button>
       <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
+      <button class="btn" id="btnDrills" title="Training drills for every age: warm-ups, defence, offence, rebounding, skills and fun games">🏀 Drills</button>
       <button class="btn" id="btnPractice" title="Plan a practice: drills and plays, with minutes and a total">🗓 Practice</button>
       <button class="btn primary" id="btnPresent" title="Full screen for showing the team at training">▶ Show team</button>
     </div>
