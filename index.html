@@ -863,6 +863,9 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
 body.presenting #pExit{position:fixed!important;top:calc(4px + env(safe-area-inset-top))!important;right:max(6px,env(safe-area-inset-right))!important;margin:0!important;z-index:60;width:60px!important;height:60px!important;min-width:0!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:40px!important;font-weight:700;line-height:60px!important;color:#1b2330!important;text-shadow:0 0 4px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
 body.presenting.p-rot #pExit{top:4px!important;right:max(6px,env(safe-area-inset-bottom))!important;width:60px!important;height:60px!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;font-size:40px!important;line-height:60px!important}
 body.presenting #pExit::after{content:none!important}
+/* More noticeable (coach, 7 Dec): a white X on a solid dark circle with a white rim, readable on any floor or the 3D crowd. */
+body.presenting #pExit,body.presenting.p-rot #pExit{width:56px!important;height:56px!important;border-radius:50%!important;background:rgba(17,24,39,.88)!important;border:3px solid #fff!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important;color:#fff!important;text-shadow:none!important;font-size:30px!important;line-height:50px!important;text-align:center!important;top:calc(10px + env(safe-area-inset-top))!important}
+body.presenting.p-rot #pExit{top:10px!important}
 body:not(.presenting) > #pExit{display:none!important}
 body.presenting:not(.player-view) .present-text{padding-right:0}
 </style>
