@@ -212,6 +212,9 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .art-banner.lib,.art-banner.team{background:var(--panel)!important;height:auto;padding:16px 18px 6px}
 .art-banner.lib::before,.art-banner.team::before{display:none}
 .art-banner.lib span,.art-banner.team span{color:var(--ink);text-shadow:none;font-style:normal;text-transform:none;font-size:22px}
+.v3d-zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.v3d-zoom button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(16,24,44,.72);color:#fff;font:700 26px/1 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.v3d-zoom button:active{background:rgba(42,187,236,.85)}
 .v3d-cover{position:absolute;inset:0;background:#070c19 url(assets/art-3d.jpg) center/cover no-repeat;pointer-events:none}
 .v3d-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,12,25,.35),rgba(7,12,25,.8))}
 .v3d-cover .v3d-loading{z-index:1}
@@ -1195,6 +1198,8 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       <label>My role <select id="tRole"><option>Head coach</option><option>Assistant coach</option></select></label>
       <label>3D players <select id="tLook"><option value="men">Men</option><option value="women">Women</option><option value="boys">Boys</option><option value="girls">Girls</option></select></label>
       <label>Our colours <span class="kit-pick"><input type="color" id="tPrimary" aria-label="Our main colour" title="Main colour"><input type="color" id="tSecondary" aria-label="Our trim colour" title="Trim colour"></span><small>main · trim</small></label>
+      <label>Our kit (3D) <select id="tKitArt"><option value="">Plain</option><option value="art">Club art (circles, stripes, club name)</option></select></label>
+      <label>Wearing <select id="tKitAway"><option value="">Home (main colour)</option><option value="away">Away (white)</option></select></label>
       <label>Opposition colours <span class="kit-pick"><input type="color" id="tOppPrimary" aria-label="Opposition main colour" title="Main colour"><input type="color" id="tOppSecondary" aria-label="Opposition trim colour" title="Trim colour"></span><small>main · trim</small></label>
       <label>Default defence <select id="tDef"><option value="auto">Each play's own</option><option value="man">Man-to-man</option><option value="pack-line">Pack line</option><option value="2-3">2-3 zone</option><option value="3-2">3-2 zone</option><option value="1-2-2">1-2-2 zone</option><option value="1-3-1">1-3-1 zone</option><option value="matchup">Match-up zone</option><option value="box-and-1">Box-and-1</option><option value="triangle-and-2">Triangle-and-2</option><option value="man-press">Full-court man press</option><option value="2-2-1-press">2-2-1 press</option></select></label>
       <label>Skin tone (whole team) <select id="tSkin"><option value="light">Light</option><option value="fair">Fair</option><option value="medium">Medium</option><option value="tan">Tan</option><option value="deep">Deep</option></select></label>
@@ -1204,6 +1209,9 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
     <h4>Roster</h4>
     <div id="tRoster"></div>
     <div class="compose-actions"><button class="btn" id="tAdd">+ Add player</button><button class="btn" id="tReset">Reset</button></div>
+    <h4>Coaches <span class="muted" style="font-weight:400">— on the sideline in 3D</span></h4>
+    <div id="tCoaches"></div>
+    <div class="compose-actions"><button class="btn" id="tAddCoach">+ Add coach</button></div>
     <h4>Move your team to another device</h4>
     <div class="compose-actions"><button class="btn" id="tCopy">Copy team code</button><button class="btn" id="tPaste">Paste team code</button><button class="btn primary" id="tPasteGo" hidden>Load</button></div>
     <textarea id="tCode" rows="3" hidden aria-label="Team code" style="width:100%;margin-top:8px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
