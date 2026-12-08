@@ -61,6 +61,20 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:8px;pa
 label.inline{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
 
 #views{display:grid;gap:10px;position:relative}
+#views.no-diagram{min-height:420px}
+#views.no-diagram>.pane{visibility:hidden}
+.drill-card{position:absolute;inset:0;z-index:4;overflow:auto;background:var(--panel,#fff);border:1px solid var(--line,#e5e2da);border-radius:14px;padding:22px 26px;-webkit-overflow-scrolling:touch}
+.drill-card .dc-kicker{font-size:13px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em}
+.drill-card h3{margin:4px 0 14px;font-size:26px;line-height:1.15}
+.drill-card .dc-facts{margin:0 0 16px;display:grid;gap:8px}
+.drill-card .dc-facts div{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.drill-card dt{font-weight:700;color:#374151}.drill-card dd{margin:0}
+.drill-card .dc-steps{margin:0 0 16px;padding:0;list-style:none;counter-reset:dc;display:grid;gap:8px}
+.drill-card .dc-steps li{counter-increment:dc;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:#f6f4ef;font-size:17px;line-height:1.4}
+.drill-card .dc-steps li::before{content:counter(dc);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0f2557;color:#fff;font-weight:700;font-size:14px}
+.drill-card .dc-steps li.on{background:#e3edff;outline:2px solid #1d5bd8}
+.drill-card .dc-keys ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:600px){.drill-card{padding:16px}.drill-card h3{font-size:21px}.drill-card .dc-steps li{font-size:15px}}
 /* Reads: options card over the court at a decision point */
 #btnDef[aria-pressed="false"]{opacity:.65}
 .pbtn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #3aa6d9}
