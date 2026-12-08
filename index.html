@@ -503,6 +503,17 @@ body.presenting main{padding:0!important}
 body.presenting .pane-hint{display:none!important}
 /* Phone turned sideways: court fills the screen, one slim bar underneath (step title + buttons), Done in the corner. */
 @media (orientation:landscape) and (max-height:500px){
+  dialog#libDialog[open]{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  dialog#libDialog .lib-results{overflow:visible}
+  dialog#libDialog .lib-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  dialog#libDialog .lib-filters::-webkit-scrollbar{display:none}
+  dialog#libDialog .lib-types{flex-wrap:nowrap;flex:0 0 auto}
+  dialog#libDialog .lib-types>*,dialog#libDialog .lib-filters>select{flex:0 0 auto;white-space:nowrap}
+  dialog#libDialog .lib-drillchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  dialog#libDialog .lib-drillchips>*{flex:0 0 auto;white-space:nowrap}
+  dialog#libDialog .lib-drillbar{gap:6px;padding-top:8px}
+}
+@media (orientation:landscape) and (max-height:500px){
   body.presenting{padding-left:0!important;padding-right:0!important}
   body.presenting #views,body.presenting #views .pane{align-items:stretch!important}
   body.presenting #views{padding-top:0!important}
