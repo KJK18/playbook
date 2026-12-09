@@ -56,6 +56,10 @@ main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:18
 .opts-pop label[hidden]{display:none!important}
 
 .def-menu{position:relative;display:inline-flex}
+.build-row{display:flex;flex-direction:column;gap:4px;grid-column:1/-1}
+.build-sl{display:flex;align-items:center;gap:8px}
+.build-sl input{flex:1;accent-color:#2563eb}
+.build-sl small{color:var(--muted);font-size:12px}
 .def-pop{min-width:340px;max-width:min(440px,calc(100vw - 24px))}
 .def-pop[hidden]{display:none!important}
 .def-show{display:flex;justify-content:space-between;align-items:center;gap:12px;font:inherit;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
