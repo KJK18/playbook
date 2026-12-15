@@ -253,7 +253,9 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .v3d-cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,12,25,.35),rgba(7,12,25,.8))}
 .v3d-cover .v3d-loading{z-index:1}
 /* Starting five (16 Dec): a TV lineup graphic over the artwork while the 3D players load. */
-.v3d-cover.five .v3d-loading{top:auto;bottom:14px;transform:translateX(-50%);font-size:13px;padding:6px 12px}
+.v3d-cover.five .v3d-loading{display:none}
+.five-load{align-self:center;margin:4px 0 0;padding:6px 14px;border-radius:999px;background:rgba(15,18,24,.7);font-size:13px;font-weight:700;animation:fiveIn .5s .7s both}
+.five-singlet{position:absolute;left:14%;right:14%;bottom:0;width:72%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .five-card{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px clamp(12px,4vw,40px) 48px;color:#fff;font-family:system-ui,-apple-system,sans-serif}
 .five-top{display:flex;align-items:center;gap:12px;animation:fiveIn .45s ease-out both}
 .five-top small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
