@@ -78,7 +78,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
     <h3>What about a whole club or association?</h3><p>One plan covers every coach you add. A club plan is A$499 a year for up to 60 coaches. For an association, tell us roughly how many coaches and we'll set it up.</p>
     <h3>Prices</h3><p>In Australian dollars, including GST. Payments are handled securely by Stripe: SetCall never sees your card.</p>
   </div>
-  <footer>SetCall · <a href="https://setcallapp.com">setcallapp.com</a></footer>
+  <footer>SetCall · <a href="https://setcallapp.com">setcallapp.com</a> · <a href="https://setcallapp.com/terms.html">Terms of use</a> · <a href="https://setcallapp.com/privacy.html">Privacy</a></footer>
 </div>
 <dialog id="dlg"></dialog>
 
@@ -162,7 +162,7 @@ footer{color:var(--muted);font-size:14px;padding:20px 0 40px;border-top:1px soli
   function signin(step, err) {
     if (step === 'email') dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>Sign in</h3><p>We'll email you a 6-digit code. No password.</p>
       <input class="field" id="dEmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(email)}">
-      ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go" data-d="send">Email me a code</button></div>`;
+      ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go" data-d="send">Email me a code</button></div><p class="note" style="margin-top:10px;font-size:12px">By signing in you agree to the <a href="https://setcallapp.com/terms.html" target="_blank" rel="noopener">terms of use</a> and <a href="https://setcallapp.com/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>`;
     else dlg.innerHTML = `<button class="x" data-d="close" aria-label="Close">✕</button><h3>Check your email</h3><p>We sent a code to <b>${esc(email)}</b>. Check your junk folder too.</p>
       <input class="field code" id="dCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••">
       ${err ? `<p class="err" style="margin-top:10px">${esc(err)}</p>` : ''}<div class="row"><button class="go quiet" data-d="back">Use another email</button><button class="go" data-d="verify">Sign in</button></div>`;
