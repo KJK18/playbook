@@ -724,6 +724,11 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .pr-meta input { font: inherit; padding: 8px 10px; border: 1px solid #c9ced8; border-radius: 8px; background: #fff; color: #111; }
   #prTitle { flex: 1 1 180px; font-weight: 700; font-size: 17px; }
   .pr-total { font-weight: 800; color: #1c5fe0; }
+  .bv-me{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+  .bv-me input{padding:8px;border-radius:8px;border:1px solid var(--line);font:inherit;margin-left:6px;min-width:12em}
+  .bv-me .linkish{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;padding:0}
+  .bb-who{margin:8px 0;font-size:14px}.bb-who>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .bb-chip{background:var(--chip);border-radius:999px;padding:3px 9px;font-size:12px}
   .pr-list { max-height: 56dvh; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
   .pr-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 64px auto; gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid #e1e4ea; border-radius: 10px; background: #fafbfc; }
   .pr-time { font-weight: 700; color: #667085; font-size: 14px; padding-top: 8px; font-variant-numeric: tabular-nums; }
@@ -1184,6 +1189,7 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
   <div id="pChips" class="p-chips"></div>
   <div class="p-controls">
     <button class="pbtn" id="pBook" hidden>☰ Playbook</button>
+    <button class="pbtn" id="pQuiz" hidden>🧠 Quiz me</button>
     <button class="pbtn" id="pPrev" aria-label="Previous step">◀︎</button>
     <button class="pbtn big" id="pPlay" aria-label="Play">▶︎</button>
     <button class="pbtn" id="pNext" aria-label="Next step">▶︎▶︎</button>
