@@ -54,6 +54,7 @@ main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:18
 .opts-pop label.inline{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opts-pop label.inline select{flex:1;max-width:230px}
 .opts-pop label[hidden]{display:none!important}
+.more-pop{left:auto;right:0;min-width:220px}.more-pop>.btn{justify-content:flex-start;min-height:44px;font-size:15px}
 
 .def-menu{position:relative;display:inline-flex}
 .build-row{display:flex;flex-direction:column;gap:4px;grid-column:1/-1}
@@ -861,7 +862,6 @@ dialog#wbDialog.inline .wb-head{background:var(--bg)}
   .row2{order:4;gap:8px 12px;font-size:14px}
   .row2 label.inline{display:none}
   .legend{display:none!important}
-  aside > .card-box:first-child{display:none}
   .pane-hint{display:none}
   dialog{max-width:calc(100vw - 16px)!important}
   .sheet-head h3{display:none}
@@ -1009,7 +1009,6 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
   <button class="btn" id="btnTeam" style="margin-left:auto" title="Team, roster and lineup"></button>
   <button class="btn" id="btnBrowseTop">Play library <span id="libCount" class="count"></span></button>
   <button class="btn" id="btnAccount" hidden>Sign in</button>
-  <span class="proto">Prototype</span>
 </header>
 
 <main>
@@ -1133,11 +1132,16 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       <button class="btn" id="btnUndoCourt" style="margin-left:auto" hidden title="Undo your last move on the court (⌘Z)">↶ Undo</button>
       <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on">✏️ Edit play</button>
       <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number.">📲 Send to players</button>
-      <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
-      <button class="btn" id="btnDrills" title="Training drills for every age: warm-ups, defence, offence, rebounding, skills and fun games">🏀 Drills</button>
-      <button class="btn" id="btnPractice" title="Plan a practice: drills and plays, with minutes and a total">🗓 Practice</button>
-      <button class="btn" id="btnBoard" title="A full-screen whiteboard for game time: draw with your Apple Pencil or finger, move the player magnets">✍️ Whiteboard</button>
       <button class="btn" id="btnGameDay" hidden title="Game day: tonight's plays on one screen, big, with the call and hand signal. Tap ✓ or ✗ after each call to see what's working">📋 Game day</button>
+      <details class="opts" id="moreMenu">
+        <summary class="btn" title="Play sheet, drills, practice plans and the whiteboard">⋯ More</summary>
+        <div class="opts-pop more-pop">
+        <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
+        <button class="btn" id="btnDrills" title="Training drills for every age: warm-ups, defence, offence, rebounding, skills and fun games">🏀 Drills</button>
+        <button class="btn" id="btnPractice" title="Plan a practice: drills and plays, with minutes and a total">🗓 Practice</button>
+        <button class="btn" id="btnBoard" title="A full-screen whiteboard for game time: draw with your Apple Pencil or finger, move the player magnets">✍️ Whiteboard</button>
+        </div>
+      </details>
       <button class="btn primary" id="btnPresent" title="Full screen for showing the team at training">▶ Show team</button>
     </div>
 
@@ -1173,19 +1177,6 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
   </section>
 
   <aside>
-    <div class="card-box">
-      <h3>Describe a play</h3>
-      <textarea id="composer" placeholder="Start: 1 at the top with the ball, 5 at the right block, 2 and 3 in the corners, 4 on the left wing&#10;5 sets a ball screen for 1&#10;1 uses the screen and drives to the right elbow, 5 rolls to the rim&#10;1 passes to 5 then 5 lays it up"></textarea>
-      <div class="compose-actions">
-        <button class="btn primary" id="btnDraw">Draw it up</button>
-        <button class="btn" id="btnExample">Example</button>
-        <label class="inline"><input type="checkbox" id="useAI" checked> AI coach</label>
-        <span id="aiHint"></span>
-      </div>
-      <div id="composeStatus"></div>
-      <div class="vocab">Spots: <code>top</code> <code>nail</code> <code>elbow</code> <code>block</code> <code>dunker spot</code> <code>short corner</code> <code>corner</code> <code>wing</code> <code>slot</code> <code>rim</code> — say left/right. One line per step, or use “then”.</div>
-    </div>
-
     <div class="card-box play-head">
       <div class="ph-top">
         <div class="ph-title">
@@ -1294,6 +1285,26 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
   <div id="bvBody" class="bv-body"></div>
 </div>
 
+<dialog id="newDialog" class="setup-dialog" aria-label="New play"><div class="hello">
+  <button class="hello-x" data-new="close" aria-label="Close">✕</button>
+  <div id="newChoose"><h3>New play</h3><p>How do you want to make it?</p>
+    <div class="su-grid">
+      <button class="su-big" data-new="draw"><span class="su-ic" aria-hidden="true">✏️</span><b>Draw it</b><small>Move the players on the court, step by step</small></button>
+      <button class="su-big" data-new="type"><span class="su-ic" aria-hidden="true">⌨️</span><b>Type it</b><small>Write it in words and SetCall draws it</small></button>
+    </div></div>
+  <div id="newType" hidden><h3>Type your play</h3><p>One line per step. SetCall draws it for you.</p>
+      <textarea id="composer" class="hello-input" rows="6" placeholder="Start: 1 at the top with the ball, 5 at the right block, 2 and 3 in the corners, 4 on the left wing&#10;5 sets a ball screen for 1&#10;1 uses the screen and drives to the right elbow, 5 rolls to the rim&#10;1 passes to 5 then 5 lays it up"></textarea>
+      <div class="compose-actions">
+        <button class="btn primary" id="btnDraw">Draw it up</button>
+        <button class="btn" id="btnExample">Example</button>
+        <label class="inline"><input type="checkbox" id="useAI" checked> AI coach</label>
+        <span id="aiHint"></span>
+      </div>
+      <div id="composeStatus"></div>
+      <div class="vocab">Spots: <code>top</code> <code>nail</code> <code>elbow</code> <code>block</code> <code>dunker spot</code> <code>short corner</code> <code>corner</code> <code>wing</code> <code>slot</code> <code>rim</code> — say left/right. One line per step, or use “then”.</div>
+    <div class="hello-foot"><button class="hello-back" data-new="back">‹ Back</button></div>
+  </div>
+</div></dialog>
 <dialog id="setupDialog" class="setup-dialog" aria-label="Set up SetCall"><div id="setupBody"></div></dialog>
 <div id="tourRing" class="tour-ring" hidden></div>
 <div id="tourCard" class="tour-card" role="dialog" aria-label="Quick tour" hidden></div>
