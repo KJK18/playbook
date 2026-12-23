@@ -22,7 +22,7 @@ jobs:
             echo "get_play answered $code"
             sleep 2
           done
-          t=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$B/rest/v1/profiles?select=id&limit=1" -H "apikey: $K")
+          t=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$B/rest/v1/profiles?select=*&limit=1" -H "apikey: $K")
           echo "profiles answered $t"
           a=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$B/auth/v1/settings" -H "apikey: $K")
           echo "auth answered $a"
