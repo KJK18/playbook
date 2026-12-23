@@ -5,7 +5,7 @@
 name: Keep database awake
 on:
   schedule:
-    - cron: '17 20 * * *' # daily, ~7am Melbourne
+    - cron: '17 */6 * * *' # every 6 hours (once a day was not enough: Supabase still sent a pause warning, 24 Dec)
   workflow_dispatch: {}
 jobs:
   ping:
@@ -13,9 +13,17 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 -X POST \
-            'https://mmwcxoywqabkjozefggr.supabase.co/rest/v1/rpc/get_play' \
-            -H 'apikey: sb_publishable_rdUSk0khOeOirff69k7zeg_HaP0tlwU' \
-            -H 'Content-Type: application/json' -d '{"p_code":"keepawake00"}')
-          echo "Supabase answered $code"
+          B='https://mmwcxoywqabkjozefggr.supabase.co'
+          K='sb_publishable_rdUSk0khOeOirff69k7zeg_HaP0tlwU'
+          # Several real database reads each run, plus the sign-in service, so the project shows steady use.
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 -X POST "$B/rest/v1/rpc/get_play" \
+              -H "apikey: $K" -H 'Content-Type: application/json' -d "{\"p_code\":\"keepawake0$i\"}")
+            echo "get_play answered $code"
+            sleep 2
+          done
+          t=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$B/rest/v1/profiles?select=id&limit=1" -H "apikey: $K")
+          echo "profiles answered $t"
+          a=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$B/auth/v1/settings" -H "apikey: $K")
+          echo "auth answered $a"
           test "$code" = "200" -o "$code" = "204"
