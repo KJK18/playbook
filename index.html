@@ -96,6 +96,24 @@ label.inline{display:inline-flex;gap:6px;align-items:center;color:var(--muted);f
 .drill-card .dc-steps li.on{background:#e3edff;outline:2px solid #1d5bd8}
 .drill-card .dc-keys ul{margin:6px 0 0;padding-left:20px}
 @media (max-width:600px){.drill-card{padding:16px}.drill-card h3{font-size:21px}.drill-card .dc-steps li{font-size:15px}}
+/* 27 Dec: the Drills page (More -> Drills): facts row, drill cards, type headings, "Show more". */
+.dr-facts{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.dr-facts span{white-space:nowrap;font-size:12px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.dr-facts span.t{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.lib-card.drill-c{gap:6px}
+.lib-card.drill-c .dr-top{display:flex;flex-direction:column;gap:6px}
+.lib-card.drill-c.has-mini .dr-top{margin-right:84px;min-height:74px}
+.lib-card.drill-c h4{font-size:16px;line-height:1.25}
+.lib-card.drill-c .dr-who{font-size:12px;color:var(--muted);margin-top:auto;padding-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--muted)}
+.dr-sum span{flex:1;min-width:180px}
+.dr-group{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dr-group h5{margin:0;flex:1;font-size:18px}
+.dr-group .btn,.dr-sum .btn,.lib-empty .btn{min-height:40px;font-weight:700}
+.dr-more{grid-column:1/-1;justify-self:center;min-height:48px;padding:0 24px;font-weight:700}
+#playMeta .dr-facts{margin:2px 0 4px}#playMeta .dr-from{display:block}
+/* 27 Dec: on a phone held upright the Type and Age chips wrapped into six rows and pushed the drills off the screen: one sideways-sliding row each, like the row above them. */
+@media (max-width:600px){dialog#libDialog .lib-drillchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:14px}dialog#libDialog .lib-drillchips::-webkit-scrollbar{display:none}dialog#libDialog .lib-drillchips>*{flex:0 0 auto;white-space:nowrap}dialog#libDialog .lib-drillbar{gap:6px;padding-top:8px;padding-right:0}dialog#libDialog .lib-drillrow{min-width:0}dialog#libDialog .lib-drillchips{min-width:0}}
 /* Reads: options card over the court at a decision point */
 #btnDef[aria-pressed="false"]{opacity:.65}
 .pbtn[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #3aa6d9}
@@ -145,9 +163,14 @@ body.presenting .reads-card .ractions .btn{font-size:16px;min-height:46px;paddin
 #view3d{width:100%;aspect-ratio:1/1;cursor:grab;position:relative}
 .v3d-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(15,18,24,.7);color:#fff;font-weight:700;font-size:15px;pointer-events:none}
 #views[data-view="3d"] #view3d{aspect-ratio:16/10}
+/* 27 Dec: side by side, the 3D pane takes the 2D court's shape, so the two end level (the 2D pane was stretched to the square 3D pane and showed a tan strip under the court). */
+html:not(.no-evenpanes) #views[data-view="both"]:not([data-court="full"]) #view3d{aspect-ratio:560/536} /* half court only: full-court plays keep their own wide shape (line ~310) */
 #view3d canvas{display:block;width:100%!important;height:100%!important}
 .v3d-missing{color:#ccc;padding:40px;text-align:center}
 .pane-hint{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#fff;background:rgba(15,23,42,.62);padding:4px 10px;border-radius:999px;pointer-events:none}
+/* 27 Dec: the 3D tip goes away once the coach has touched the 3D court or pressed Play (it sat over the floor for good). */
+.pane-hint{transition:opacity .4s}
+#wrap3d.hint-off .pane-hint{opacity:0}
 
 .controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600}
@@ -297,6 +320,11 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .lib-card p{margin:2px 0 0;font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .type-pill{align-self:flex-start;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:99px}
 .lib-empty{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
+/* 27 Dec (library): the count line above the cards, the "Show more" button under them, the one button in the empty message, and chips with no match for the words typed. */
+.lib-info{grid-column:1/-1;font-size:13.5px;color:var(--muted);padding:0 2px 2px}.lib-info b{color:var(--ink)}
+.lib-more{grid-column:1/-1;justify-self:center;min-height:48px;padding:10px 28px;font-size:15px;font-weight:700;margin:6px 0 4px}.lib-more small{font-weight:400;opacity:.7}
+.lib-wide{margin-top:14px;min-height:48px;padding:10px 22px;font-size:15px}
+.lib-types .chip.none:not([aria-pressed="true"]){opacity:.45}
 mark{background:#ffe066;color:inherit;border-radius:2px}
 .disclaimer{font-size:12px;color:var(--muted);margin:8px 0 0;font-style:italic}
 .def-badge{position:absolute;right:10px;top:10px;background:rgba(201,42,42,.92);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;pointer-events:none}
@@ -415,6 +443,16 @@ body:has(dialog[open]) #helpBtn,body:has(dialog[open]) #helpPanel,body:has(.wb-o
 .roster-row{display:flex;gap:6px;margin-bottom:6px}
 .roster-row input{flex:1}
 .roster-row input.num{flex:0 0 52px;text-align:center}
+/* 27 Dec team: a text box won't shrink below ~20 letters unless told to, so the number box was 190px wide (not 52) and on a phone the row ran off the side, taking Looks and the remove button with it. */
+.roster-row input,.roster-row select{min-width:0}
+.roster-row input.num{width:52px;padding-left:2px;padding-right:2px}
+/* 27 Dec team: the Team box's messages ('Photo added', 'Two players wear 5'...) sat at the very bottom, out of sight. They now also pop up over the top of the box for a few seconds. */
+.team-note{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:10px 16px;border-radius:12px;background:#18202f;color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3);pointer-events:none}
+.team-note[hidden]{display:none}
+.lineup-fill{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0}
+.lineup-fill[hidden]{display:none}
+.lineup-fill .btn{min-height:40px}
+.lineup-fill small{font-size:12px;color:var(--muted)}
 .build-row .linkish{background:none;border:0;color:var(--accent,#2a7be0);cursor:pointer;font:inherit;font-size:12px;padding:0;text-decoration:underline}
 .crop-dlg{border:0;border-radius:16px;padding:18px;max-width:330px;text-align:center}
 .crop-dlg::backdrop{background:rgba(8,12,22,.6)}
@@ -687,6 +725,24 @@ body.player-view #pExit{display:none}
 .step-strip button.done{opacity:.7}
 @media (pointer:coarse){.step-strip button{min-height:44px;font-size:14px}}
 body.presenting .step-strip{display:none}
+/* 27 Dec: tablet and laptop: the Play buttons sit right under the court (they were under the whole step list, off the bottom of an iPad), with the step's words between the two. Phones already did this. */
+@media (min-width:601px){
+  html.ctl-first main > section{display:flex;flex-direction:column}
+  html.ctl-first main > section > #stepStrip{order:1}
+  html.ctl-first main > section > .row2{order:2}
+  html.ctl-first main > section > .cues-box{order:3}
+  html.ctl-first main > section > .legend{order:4}
+  html.ctl-first main > section > .controls{margin-top:10px}
+  html.ctl-first main > section > #stepStrip{padding-top:12px}
+  html.ctl-first main > section > .controls .scrub{min-width:130px} /* iPad on its side: keeps the speed box on the same row as Play */
+}
+.now-line{display:flex;gap:10px;margin-top:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:60px;align-items:center;font-size:14.5px;line-height:1.35} /* two lines tall always, so the buttons under it never jump */
+.now-line .nk{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.now-line .nt{flex:1;min-width:0;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.presenting .now-line{display:none!important}
+@media (max-width:600px){.now-line{display:none!important}}
+/* 27 Dec: keyboard shortcuts are no use on a touch screen: leave them out there. */
+@media (hover:none) and (pointer:coarse){.legend .kbd-only{display:none}}
 #btnUndoCourt:not([hidden]) + #btnEditHere { margin-left: 0 !important; }
 /* Whiteboard docked into the main screen (Edit play) */
 dialog#wbDialog.inline{position:fixed;inset:var(--hdr,70px) 0 0 0;margin:0;width:auto;height:auto;max-width:none;max-height:none;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;z-index:40}
@@ -1166,6 +1222,8 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       <div class="reads-card" id="readsCard" hidden role="dialog" aria-label="Reads"></div>
     </div>
 
+    <!-- 27 Dec: what is happening right now, in words, beside the court (the step card on the right is off screen on an iPad) -->
+    <div id="nowLine" class="now-line" aria-live="off" hidden><span class="nk" id="nowKicker"></span><span class="nt" id="nowText"></span></div>
     <div id="stepStrip" class="step-strip" role="list" aria-label="Steps"></div>
     <div class="controls">
       <button class="btn" id="btnRestart" title="Restart"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
@@ -1187,7 +1245,7 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       <span><svg width="34" height="10"><path d="M2 5l3-3 3 6 3-6 3 6 3-6 3 6 3-3H26" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M26 1l7 4-7 4z" fill="currentColor"/></svg>Dribble</span>
       <span><svg width="34" height="12"><path d="M2 6H30M30 1v10" stroke="currentColor" stroke-width="2"/></svg>Screen</span>
       <span><svg width="34" height="10"><path d="M2 5H26" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><path d="M26 1l7 4-7 4z" fill="currentColor"/></svg>Pass / shot</span>
-      <span class="keys">Tap a player for his options · ✏️ Edit play to change the play · <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> steps · <kbd>1</kbd>–<kbd>5</kbd> follow a player</span>
+      <span class="keys">Tap a player for his options · ✏️ Edit play to change the play<span class="kbd-only"> · <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> steps · <kbd>1</kbd>–<kbd>5</kbd> follow a player</span></span>
     </div>
   </section>
 
