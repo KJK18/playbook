@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="SetCall">
 <meta name="theme-color" content="#16233f">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>SetCall</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -1214,6 +1215,7 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
         <summary class="btn" title="Play sheet, drills, practice plans and the whiteboard">⋯ More</summary>
         <div class="opts-pop more-pop">
         <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
+        <button class="btn" id="btnPrintBook" hidden title="Paper handouts of your plays: one play per page for the players, or a call sheet for your clipboard">📄 Print playbook</button>
         <button class="btn" id="btnDrills" title="Training drills for every age: warm-ups, defence, offence, rebounding, skills and fun games">🏀 Drills</button>
         <button class="btn" id="btnPractice" title="Plan a practice: drills and plays, with minutes and a total">🗓 Practice</button>
         <button class="btn" id="btnBoard" title="A full-screen whiteboard for game time: draw with your Apple Pencil or finger, move the player magnets">✍️ Whiteboard</button>
@@ -1460,9 +1462,6 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
   <p class="lib-note">Play names and history refer to the teams, coaches and players who made them famous. SetCall isn't affiliated with or endorsed by any team, league or player.</p>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
   // Renamed from Huddle: carry anything saved under the old names across (once, never overwrites).
   try {
@@ -1479,17 +1478,89 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
 <script src="parser.js"></script>
 <script src="team.js"></script>
 <script src="plays.js"></script>
-<script src="library.js"></script>
-<script src="drills.js"></script>
+<script>
+  // 28 Dec, faster start: the big files load after the first picture, not before it.
+  //   'lib' = the play library and the drills;  '3d' = three.js and the 3D court.
+  // SetCallLazy.need('3d') adds the script tags once and returns a promise; app.js waits on it wherever the
+  // files are used. Off switch: window.SETCALL_NOLAZY = true before this runs loads everything up front, as before.
+  window.SetCallLazy = (function () {
+    var G = {
+      lib: ['library.js', 'drills.js'],
+      '3d': ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js']
+        .concat(window.SETCALL_HOSTED ? ['clips.js'] : [], ['view3d.js']) // shared link / player site: the movement clips come as clips.js
+    };
+    var ok = {}, pend = {}, busy = 0;
+    function tag(src) {
+      return new Promise(function (res) {
+        if (ok[src]) return res();
+        var s = document.createElement('script');
+        s.src = src; s.async = false; // downloads side by side, runs in the order listed
+        s.onload = function () { ok[src] = 1; res(); };
+        s.onerror = function () { s.remove(); res(); }; // offline: asked for again next time
+        document.body.appendChild(s);
+      });
+    }
+    function need(g) {
+      if (!pend[g]) {
+        busy++;
+        pend[g] = Promise.all(G[g].map(tag)).then(function () {
+          busy--;
+          if (!G[g].every(function (src) { return ok[src]; })) { pend[g] = null; throw new Error('SetCall: could not load ' + g); }
+        });
+      }
+      return pend[g];
+    }
+    // Before app.js runs: load a group the old way (in line, in order) when it is needed for the very first picture.
+    // (The preload links let the files download side by side; written-in script tags are otherwise fetched one after another.)
+    function now(g) {
+      var i, l;
+      for (i = 0; i < G[g].length; i++) { l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = G[g][i]; (document.head || document.documentElement).appendChild(l); }
+      for (i = 0; i < G[g].length; i++) { document.write('<script src="' + G[g][i] + '"><\/script>'); ok[G[g][i]] = 1; }
+      pend[g] = Promise.resolve();
+    }
+    // Run when the page is quiet (Safari has no requestIdleCallback).
+    function idle(fn, max) { if (window.requestIdleCallback) requestIdleCallback(function () { fn(); }, { timeout: max || 1500 }); else setTimeout(fn, 200); }
+    var eager = { lib: false, '3d': false };
+    try {
+      if (window.SETCALL_NOLAZY) eager.lib = eager['3d'] = true;
+      else {
+        // The play this start opens on (same rule as app.js). If it is a library play we have not kept a copy of
+        // (setcall.bootPlays, written by app.js each time a play opens), the library loads up front for this start.
+        var raw = decodeURIComponent(location.hash.replace(/^#(play=)?/, '')), id = (/^(.*?)(?:--(team|p[1-5]))?$/.exec(raw) || [])[1] || '';
+        if (/^[st]-[A-Za-z0-9]+$/.test(id) || /^x[12][zr]/.test(id)) id = '';
+        else if (!id && !window.SETCALL_WEB) id = JSON.parse(localStorage.getItem('setcall.lastPlay') || 'null') || '';
+        if (id && !(window.PLAYS || []).some(function (p) { return p.id === id; })) {
+          var kept = JSON.parse(localStorage.getItem('setcall.bootPlays') || '[]') || [];
+          eager.lib = !kept.some(function (k) { return k && k.id === id; });
+        }
+      }
+    } catch (e) { eager.lib = true; }
+    try { if (eager['3d']) now('3d'); if (eager.lib) now('lib'); } catch (e) {}
+    // A wide screen opens on 2D + 3D together: start fetching the 3D files now (they still don't hold up the first picture).
+    try { if (!eager['3d'] && window.innerWidth >= 1100) need('3d').catch(function () {}); } catch (e) {}
+    return { need: need, idle: idle, busy: function () { return busy; }, eager: eager };
+  })();
+</script>
 <script src="saved-plays.js"></script>
 <script src="court2d.js"></script>
-<script src="clips.js"></script>
-<script src="view3d.js"></script>
 <script src="whiteboard.js"></script>
+<script src="playerview.js"></script>
+<script src="sendsheet.js"></script>
 <script src="app.js"></script>
+<script src="finder.js"></script>
+<script>
+  // 28 Dec: this page with an app.js from before the faster start (a browser that kept the old file for a few
+  // minutes after an update) would have no library and no 3D. Fetch the new app.js and start again, once.
+  if (window.SetCallLazy && !window.LIBRARY && !(window.SetCallApp && window.SetCallApp.libReady)) {
+    try { if (!sessionStorage.getItem('setcall.fresh')) { sessionStorage.setItem('setcall.fresh', '1'); fetch('app.js', { cache: 'reload' }).then(function () { location.reload(); }); } } catch (e) {}
+  }
+</script>
 <script src="gameboard.js"></script>
 <script src="gameday.js" defer></script>
+<script src="playtime.js" defer></script>
+<script src="printbook.js" defer></script>
 <script src="scout.js" defer></script>
 <script src="cues.js" defer></script>
+<script src="practice.js" defer></script>
 </body>
 </html>
