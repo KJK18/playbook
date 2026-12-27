@@ -517,7 +517,13 @@ dialog#wbDialog[open]{display:flex;flex-direction:column}
 /* 25 Dec a10: the Looks box = the player live in 3D (stays in view while the choices scroll) + Body / Hair / Gear tabs */
 .looks-wrap{display:flex;gap:10px;align-items:flex-start;margin:-2px 0 10px}
 .looks-wrap .looks-panel{flex:1;min-width:0;margin:0;align-content:start}
-.looks-pv{position:sticky;top:6px;flex:0 0 168px;height:252px;border-radius:12px;overflow:hidden;background:#202736;border:1px solid var(--line);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.looks-pvcol{position:sticky;top:6px;flex:0 0 168px;display:flex;flex-direction:column;gap:8px}
+.looks-pv.looks-body{height:252px}
+.looks-wrap.no3d .looks-body{display:none}
+.looks-wrap.no3d .looks-pv{height:252px}
+.looks-pv .looks-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa6bd}
+.looks-pv.live .looks-wait{display:none}
+.looks-pv{position:relative;flex:none;height:164px;border-radius:12px;overflow:hidden;background:#202736;border:1px solid var(--line);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .looks-pv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scaleY(-1);visibility:hidden}
 .looks-pv.live canvas{visibility:visible}
 .looks-pv .looks-av{position:absolute;top:8%;height:84%;max-width:92%;left:50%;transform:translateX(-50%);aspect-ratio:1;pointer-events:none}
@@ -531,7 +537,7 @@ dialog#wbDialog[open]{display:flex;flex-direction:column}
 .looks-more .btn{font-weight:500;font-size:13px;padding:5px 9px}
 .looks-end{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 .looks-end .btn{min-height:40px}
-@media (max-width:520px){.looks-wrap{flex-direction:column;align-items:stretch}.looks-pv{flex:0 0 auto;height:190px;top:0;z-index:2}}
+@media (max-width:520px){.looks-wrap{flex-direction:column;align-items:stretch}.looks-pvcol{flex:0 0 auto;flex-direction:row;top:0;z-index:2}.looks-pvcol .looks-pv{flex:1;height:190px}}
 .edit-toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#1b2438;color:#fff;font-size:13px;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 .edit-toast[hidden]{display:none}
 @media (max-width:1000px){header .proto{display:none}}
@@ -1123,8 +1129,8 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
               <option value="high">High (most realistic)</option>
             </select>
           </label>
-          <label class="inline" id="crowdWrap">Crowd
-            <select id="crowdSelect"><option value="on">Full house</option><option value="off">Empty arena</option></select>
+          <label class="inline" id="crowdWrap">Setting
+            <select id="crowdSelect" title="Home game: crowd, referees and photographers. Practice: an empty gym."><option value="on">Home game</option><option value="off">Practice</option></select>
           </label>
           <label class="inline" id="soundWrap">Arena sound
             <select id="soundSelect"><option value="off">Off</option><option value="on">On</option></select>
