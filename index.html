@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>SetCall</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>if(window.SETCALL_APP)document.documentElement.classList.add('in-app');try{var th=localStorage.getItem('setcall.theme')||'light';if(th==='auto'&&!localStorage.getItem('setcall.themePicked'))th='light';if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;}catch(e){document.documentElement.dataset.theme='light';}</script>
+<script>if(window.SETCALL_APP)document.documentElement.classList.add('in-app');if(!window.SETCALL_NOFIT)document.documentElement.classList.add('fit');try{var th=localStorage.getItem('setcall.theme')||'light';if(th==='auto'&&!localStorage.getItem('setcall.themePicked'))th='light';if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;}catch(e){document.documentElement.dataset.theme='light';}</script>
 <script src="config.js"></script>
 <style>
 :root{
@@ -1070,6 +1070,120 @@ body.presenting #pExit,body.presenting.p-rot #pExit{width:56px!important;height:
 body.presenting.p-rot #pExit{top:10px!important}
 body:not(.presenting) > #pExit{display:none!important}
 body.presenting:not(.player-view) .present-text{padding-right:0}
+/* ---------- 29 Dec: the court AND the Play buttons fit on one iPad screen (html.fit) ----------
+   app.js measures the room left between the button rows and the bottom of the screen (--fit) and the court is
+   never taller than that. Off switch: window.SETCALL_NOFIT = true (set before this page's first script). */
+@media (min-width:601px){
+  html.fit body:not(.presenting) #court{width:min(100%,calc(var(--fit,9999px)*560/536));margin:0 auto}
+  html.fit body:not(.presenting) #views[data-court="full"] #court{width:min(100%,calc(var(--fit,9999px)*1080/560))}
+  html.fit body:not(.presenting) #wrap2d{background:var(--apron,#c99a62)}
+  html.fit body:not(.presenting) #view3d{max-height:var(--fit,none)}
+  html.fit body:not(.presenting) #views{align-items:start}
+  html.fit .now-line{margin-top:8px;padding:6px 12px;min-height:54px}
+  html.fit.ctl-first main > section > .controls{margin-top:8px}
+  html.fit .controls{flex-wrap:nowrap;gap:6px}
+  html.fit.ctl-first main > section > .controls .scrub{min-width:90px}
+  html.fit .controls #clock{min-width:0;white-space:nowrap}
+  html.fit .controls .btn{white-space:nowrap}
+  /* Nothing sits alone on a line of its own: Scouting goes up beside Sign in, Show team to the right-hand end. */
+  html.fit .toolbar{gap:8px;margin-bottom:8px}
+  html.fit #btnPresent{margin-left:auto}
+}
+@media (min-width:601px) and (max-width:1180px){
+  html.fit header{padding:8px 16px;row-gap:4px;column-gap:10px}
+  html.fit header .logo img.logo-mark{height:44px!important;width:44px!important;border-radius:11px}
+  html.fit header #btnScout{order:1;margin-left:auto}
+  html.fit header #btnAccount{order:2}
+  html.fit header:has(#btnScout) #btnAccount{margin-left:0}
+  html.fit header #btnTeam{flex:1 1 130px;min-width:0;max-width:max-content}
+  html.fit header .play-pick{display:inline-flex;align-items:center;gap:6px}
+  html.fit header #playPickName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (min-width:1000px) and (max-width:1180px){html.fit header .play-pick{max-width:330px}}
+/* iPad on its side and wider: one row of buttons right across the top; the play's card starts under it. */
+@media (min-width:1000px){
+  html.fit{--tbw:calc(100%*2.7/1.7 + 18px)}
+  html.fit main{padding-top:10px}
+  html.fit .toolbar{width:var(--tbw)}
+  html.fit main > aside{margin-top:var(--tbh,52px)}
+  html.fit body:not(.presenting) #views[data-view="3d"]:not([data-court="full"]) #view3d{aspect-ratio:5/4}
+}
+@media (min-width:1000px) and (max-width:1366px){html.fit{--tbw:calc(100%*2.55/1.55 + 14px)}}
+/* Not enough width for the little pictures as well: the words stay. */
+@media (min-width:1000px) and (max-width:1180px){html.fit .toolbar .ti{display:none}html.fit .toolbar .ts{display:none}html.fit .toolbar{gap:6px}html.fit .toolbar > .btn,html.fit .toolbar > * > .btn{padding-left:9px;padding-right:9px}html.fit .toolbar > .seg button{padding-left:9px;padding-right:9px;min-width:42px}}
+/* Upright iPad, 2D + 3D: the two courts share the height, one above the other. */
+@media (min-width:601px) and (max-width:999px){
+  html.fit body:not(.presenting) #views[data-view="both"]:not([data-court="full"]) #court{width:min(100%,calc((var(--fit,9999px) - 10px)/2*560/536))}
+  html.fit body:not(.presenting) #views[data-view="both"] #view3d{max-height:calc((var(--fit,9999px) - 10px)/2)}
+}
+/* Tap targets on the main screen: 40px or more. */
+html.fit .row2 label.inline{min-height:40px}
+html.fit .row2 #chips .chip{min-height:40px;padding:6px 13px}
+html.fit #playExtra summary{min-height:40px;line-height:40px}
+@media (min-width:601px){html.fit .scrub input{height:40px}}
+html.fit{--safe-b:env(safe-area-inset-bottom,0px)}
+.pick-list .empty .btn.primary{justify-content:center;text-align:center;font-weight:700;margin-top:10px;min-height:44px;color:#fff;background:var(--accent)}
+/* 29 Dec: the library's kinds of play in one row that slides sideways on an iPad (they took three rows above the list); a mouse keeps the wrapped rows. */
+@media (min-width:601px) and (min-height:501px) and (pointer:coarse){
+  html.fit dialog#libDialog .lib-filters{flex-wrap:nowrap}
+  html.fit dialog#libDialog .lib-types{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding-right:34px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  html.fit dialog#libDialog .lib-types::-webkit-scrollbar{display:none}
+  html.fit dialog#libDialog .lib-types>*{flex:0 0 auto;white-space:nowrap}
+  html.fit dialog#libDialog #libLevel{flex:0 0 auto}
+}
+/* ---------- 29 Dec: dark look. Game day, Playing time and the old practice sheet stayed white (with near-white names on
+   them), drill steps stayed cream, and white words sat on a pale blue button (3.2 to 1; now 5 to 1). ---------- */
+#gdDialog .pt-tag:not(.g){color:#1a0d00}
+:root[data-theme="dark"] .sheet-dialog{background:var(--panel);color:var(--ink)}
+:root[data-theme="dark"] .sheet-dialog .btn:not(.primary){background:var(--chip);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .sheet-dialog .btn:disabled{opacity:.6}
+:root[data-theme="dark"] .sheet-scroll{background:var(--bg)}
+:root[data-theme="dark"] .pr-meta input,:root[data-theme="dark"] .pr-main input,:root[data-theme="dark"] .pr-min input,:root[data-theme="dark"] .pr-add select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .pr-row{background:var(--bg);border-color:var(--line)}
+:root[data-theme="dark"] .pr-main .pr-name{color:var(--ink)}
+:root[data-theme="dark"] .pr-total{color:var(--accent)}
+:root[data-theme="dark"] .pr-time,:root[data-theme="dark"] .pr-main .pr-kind,:root[data-theme="dark"] .pr-min,:root[data-theme="dark"] .pr-empty{color:var(--muted)}
+:root[data-theme="dark"] .pr-empty{border-color:var(--line)}
+:root[data-theme="dark"] .pr-btns button{background:var(--chip);color:var(--ink)}
+:root[data-theme="dark"] #prClose,:root[data-theme="dark"] #sheetClose{color:var(--accent)!important}
+:root[data-theme="dark"] #gdDialog .gd-track .y,:root[data-theme="dark"] #gdDialog .gd-fit{color:#5fd08a}
+:root[data-theme="dark"] #gdDialog .gd-track .n{color:#ff9385}
+:root[data-theme="dark"] #gdDialog .gd-askq{color:#ffa552}
+:root[data-theme="dark"] .cues-box h3,:root[data-theme="dark"] .cues-box h4{color:var(--muted)}
+:root[data-theme="dark"] .cues-box h3 button{color:var(--accent)}
+:root[data-theme="dark"] .cues-box .who.t{background:#4a5160}
+:root[data-theme="dark"] .drill-card .dc-kicker{color:var(--muted)}
+:root[data-theme="dark"] .drill-card dt{color:var(--muted)}
+:root[data-theme="dark"] .drill-card .dc-steps li{background:var(--chip)}
+:root[data-theme="dark"] .drill-card .dc-steps li::before{background:#2f66e0}
+:root[data-theme="dark"] .drill-card .dc-steps li.on{background:var(--accent-soft);outline-color:var(--accent)}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .hello .su-pill[aria-pressed="true"],:root[data-theme="dark"] .su-pill[aria-pressed="true"],:root[data-theme="dark"] .pp-agerow button[aria-pressed="true"],:root[data-theme="dark"] .pp-go,:root[data-theme="dark"] .pp-chip.on,:root[data-theme="dark"] #ppAddHere.on,:root[data-theme="dark"] .ss-big,:root[data-theme="dark"] #pvCtl .pv-play,:root[data-theme="dark"] .pbtn.big,:root[data-theme="dark"] #pvTop .pv-seg button[aria-pressed="true"],:root[data-theme="dark"] #pView span.on,:root[data-theme="dark"] .step-strip button.on .n{background:#2f66e0;border-color:#2f66e0}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme]) .sheet-dialog{background:var(--panel);color:var(--ink)}
+:root:not([data-theme]) .sheet-dialog .btn:not(.primary){background:var(--chip);color:var(--ink);border-color:var(--line)}
+:root:not([data-theme]) .sheet-dialog .btn:disabled{opacity:.6}
+:root:not([data-theme]) .sheet-scroll{background:var(--bg)}
+:root:not([data-theme]) .pr-meta input,:root:not([data-theme]) .pr-main input,:root:not([data-theme]) .pr-min input,:root:not([data-theme]) .pr-add select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+:root:not([data-theme]) .pr-row{background:var(--bg);border-color:var(--line)}
+:root:not([data-theme]) .pr-main .pr-name{color:var(--ink)}
+:root:not([data-theme]) .pr-total{color:var(--accent)}
+:root:not([data-theme]) .pr-time,:root:not([data-theme]) .pr-main .pr-kind,:root:not([data-theme]) .pr-min,:root:not([data-theme]) .pr-empty{color:var(--muted)}
+:root:not([data-theme]) .pr-empty{border-color:var(--line)}
+:root:not([data-theme]) .pr-btns button{background:var(--chip);color:var(--ink)}
+:root:not([data-theme]) #prClose,:root:not([data-theme]) #sheetClose{color:var(--accent)!important}
+:root:not([data-theme]) #gdDialog .gd-track .y,:root:not([data-theme]) #gdDialog .gd-fit{color:#5fd08a}
+:root:not([data-theme]) #gdDialog .gd-track .n{color:#ff9385}
+:root:not([data-theme]) #gdDialog .gd-askq{color:#ffa552}
+:root:not([data-theme]) .cues-box h3,:root:not([data-theme]) .cues-box h4{color:var(--muted)}
+:root:not([data-theme]) .cues-box h3 button{color:var(--accent)}
+:root:not([data-theme]) .cues-box .who.t{background:#4a5160}
+:root:not([data-theme]) .drill-card .dc-kicker{color:var(--muted)}
+:root:not([data-theme]) .drill-card dt{color:var(--muted)}
+:root:not([data-theme]) .drill-card .dc-steps li{background:var(--chip)}
+:root:not([data-theme]) .drill-card .dc-steps li::before{background:#2f66e0}
+:root:not([data-theme]) .drill-card .dc-steps li.on{background:var(--accent-soft);outline-color:var(--accent)}
+:root:not([data-theme]) .btn.primary,:root:not([data-theme]) .chip[aria-pressed="true"],:root:not([data-theme]) .hello .su-pill[aria-pressed="true"],:root:not([data-theme]) .su-pill[aria-pressed="true"],:root:not([data-theme]) .pp-agerow button[aria-pressed="true"],:root:not([data-theme]) .pp-go,:root:not([data-theme]) .pp-chip.on,:root:not([data-theme]) #ppAddHere.on,:root:not([data-theme]) .ss-big,:root:not([data-theme]) #pvCtl .pv-play,:root:not([data-theme]) .pbtn.big,:root:not([data-theme]) #pvTop .pv-seg button[aria-pressed="true"],:root:not([data-theme]) #pView span.on,:root:not([data-theme]) .step-strip button.on .n{background:#2f66e0;border-color:#2f66e0}
+}
 </style>
 </head>
 <body>
@@ -1106,7 +1220,7 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
       </span>
       <div class="seg" id="lineupSeg" role="group" aria-label="Which five is on the floor" title="Swap the five on the floor"></div>
       <details class="opts" id="optsMenu">
-        <summary class="btn" title="Camera, court, players, defense, video">⚙ Options</summary>
+        <summary class="btn" title="Camera, court, players, defense, video"><span class="ti">⚙</span> Options</summary>
         <div class="opts-pop">
           <button class="btn" id="btnSetup" type="button" title="Who you are, your teams, players, colours, logo">🧭 Set up SetCall</button>
           <label class="inline">Look <select id="themeSelect"><option value="auto">Auto (follow device)</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -1208,11 +1322,11 @@ body.presenting:not(.player-view) .present-text{padding-right:0}
         </div>
       </details>
       <button class="btn" id="btnUndoCourt" style="margin-left:auto" hidden title="Undo your last move on the court (⌘Z)">↶ Undo</button>
-      <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on">✏️ Edit play</button>
-      <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number.">📲 Send to players</button>
-      <button class="btn" id="btnGameDay" hidden title="Game day: tonight's plays on one screen, big, with the call and hand signal. Tap ✓ or ✗ after each call to see what's working">📋 Game day</button>
+      <button class="btn" id="btnEditHere" style="margin-left:auto" title="Draw on this play: screens, cuts, passes… at the step you're on"><span class="ti">✏️</span> Edit play</button>
+      <button class="btn" id="btnSend" title="A link players open on their phone — no login. Each can pick their number."><span class="ti">📲</span> Send to players</button>
+      <button class="btn" id="btnGameDay" hidden title="Game day: tonight's plays on one screen, big, with the call and hand signal. Tap ✓ or ✗ after each call to see what's working"><span class="ti">📋</span> Game day</button>
       <details class="opts" id="moreMenu">
-        <summary class="btn" title="Play sheet, drills, practice plans and the whiteboard">⋯ More</summary>
+        <summary class="btn" title="Play sheet, drills, practice plans and the whiteboard"><span class="ti">⋯</span> More</summary>
         <div class="opts-pop more-pop">
         <button class="btn" id="btnSheet" title="A one-page play sheet to print or share: every step drawn, with each player's job">🖨 Play sheet</button>
         <button class="btn" id="btnPrintBook" hidden title="Paper handouts of your plays: one play per page for the players, or a call sheet for your clipboard">📄 Print playbook</button>
