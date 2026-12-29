@@ -9,7 +9,6 @@
 <meta name="apple-mobile-web-app-title" content="SetCall">
 <meta name="theme-color" content="#16233f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>SetCall</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -1600,7 +1599,7 @@ html.fit{--safe-b:env(safe-area-inset-bottom,0px)}
   window.SetCallLazy = (function () {
     var G = {
       lib: ['library.js', 'drills.js'],
-      '3d': ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js']
+      '3d': ['vendor/three.min.js', 'vendor/GLTFLoader.js', 'vendor/SkeletonUtils.js']
         .concat(window.SETCALL_HOSTED ? ['clips.js'] : [], ['view3d.js']) // shared link / player site: the movement clips come as clips.js
     };
     var ok = {}, pend = {}, busy = 0;
